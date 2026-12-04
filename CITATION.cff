@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formalization, or verification code, please cite it as below."
+title: "Extremal Stabilizer Rényi Entropy of Quantum Hypergraph States: Parity-Split Dickson Ceilings, Exact GL(n,2)-Orbit Classification Through n=7, Cubic Norm Saturation, and Random-Alternating Concentration"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/hypergraph-sre-orbit-phase-transition"

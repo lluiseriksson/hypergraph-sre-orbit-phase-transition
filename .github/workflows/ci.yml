@@ -1,0 +1,36 @@
+name: Verify Lean 4 & Exact Zero-Float Python
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run exact zero-float verifier and pytest
+        run: |
+          python scripts/verify_hypergraph_sre.py
+          pytest -v
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Compile standalone Lean 4.36.0 and audit axioms
+        run: |
+          cd lean
+          lean -DwarningAsError=true -o HypergraphSreChasm.olean HypergraphSreChasm.lean
+          LEAN_PATH="$PWD" lean -DwarningAsError=true AuditAxioms.lean
