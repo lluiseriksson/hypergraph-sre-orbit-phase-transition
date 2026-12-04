@@ -1,12 +1,18 @@
 import HypergraphSreChasm
 
-#print axioms HypergraphSreChasm.alt_trilinear_contraction_annihilates_dir
+#print axioms HypergraphSreChasm.xorSum_zero
+#print axioms HypergraphSreChasm.xorSum_xor
+#print axioms HypergraphSreChasm.xorSum_swap
+#print axioms HypergraphSreChasm.alt_bilinear_self_annihilation_gf2
+#print axioms HypergraphSreChasm.alt_trilinear_self_annihilation_gf2
 #print axioms HypergraphSreChasm.max_even_rank_parity_split
 #print axioms HypergraphSreChasm.alt_kernel_codim_identity
 #print axioms HypergraphSreChasm.n7_renyi_crossing_identity
+#print axioms HypergraphSreChasm.n7_o6_o8_double_collision_identity
+#print axioms HypergraphSreChasm.n7_fano_o9_crossing_identity
 #print axioms HypergraphSreChasm.n7_crossing_sign_high_alpha
 #print axioms HypergraphSreChasm.n7_crossing_sign_low_alpha
-#print axioms HypergraphSreChasm.n7_stochastic_dominance_identity
+#print axioms HypergraphSreChasm.n7_stochastic_dominance_general
 #print axioms HypergraphSreChasm.dickson_even_strictly_tighter
 #print axioms HypergraphSreChasm.n4_quartic_strictly_below_ccz
 #print axioms HypergraphSreChasm.n5_hodge_orbit_exhaustion
@@ -16,6 +22,7 @@ import HypergraphSreChasm
 #print axioms HypergraphSreChasm.gl7_12_orbit_exhaustion
 #print axioms HypergraphSreChasm.gl7_alpha2_exact_cross_check
 #print axioms HypergraphSreChasm.gl7_alpha3_exact_cross_check
+#print axioms HypergraphSreChasm.n7_exact_critical_ties
 #print axioms HypergraphSreChasm.n7_renyi_regime_and_collisions
 #print axioms HypergraphSreChasm.random_alt_alpha2_cleared
 #print axioms HypergraphSreChasm.cubic_norm_k2_saturation

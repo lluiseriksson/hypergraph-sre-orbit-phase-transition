@@ -503,6 +503,15 @@ def verify_theorem_3_1_n4_and_n5() -> dict[str, object]:
     assert quartic_hist == {Fraction(197, 512): 16}
     assert Fraction(11, 32) < Fraction(197, 512) < Fraction(1, 1)
 
+    # Certify exact Pauli amplitude support of x_0 x_1 x_2 x_3 is strictly {0, 1/4, 3/4, 1}
+    q4_vals = boolean_phase_table(4, [(0, 1, 2, 3)])
+    pauli_mags: set[Fraction] = set()
+    for a in range(16):
+        vec = [1 if (q4_vals[x] ^ q4_vals[x ^ a]) == 0 else -1 for x in range(16)]
+        for w in walsh_hadamard_exact(vec):
+            pauli_mags.add(Fraction(abs(w), 16))
+    assert pauli_mags == {Fraction(0, 1), Fraction(1, 4), Fraction(3, 4), Fraction(1, 1)}
+
     # Part B: Exhaustive enumeration of ALL 2^10 = 1024 3-uniform hypergraphs on n = 5
     all_t5 = list(combinations(range(5), 3))
     orbit_counts: dict[tuple[tuple[int, int], ...], int] = {}
@@ -551,12 +560,25 @@ def verify_theorem_4_1_cubic_norm_and_gl6() -> dict[str, object]:
         expected_m2 = Fraction((1 << (2 * k)) + ((1 << (3 * k)) - 1), 1 << (5 * k))
         assert m2 == expected_m2
 
-    # Verify minimal 5-CCZ realization saturates even-Dickson at n=6
+    # Verify minimal 5-CCZ coordinate hypergraph realization saturates even-Dickson at n=6
     f6_5 = list(GL6_ORBITS[4]["triples"])
     assert len(f6_5) == 5
     prof_f6 = derivative_rank_profile(6, f6_5)
     assert prof_f6 == ((4, 63),)
     assert sre_moment_from_profile(6, prof_f6, 2) == dickson_ceiling_moment_alpha2(6) == Fraction(79, 1024)
+
+    # Also verify rank-3 alternating tensor decomposition (3 CCZ + CNOTs) lands in O5:
+    # e0^e1^e2 + e3^e4^e5 + (e0+e3)^(e1+e4)^(e2+e5) expands to 6 coordinate triples (two cancel):
+    rank3_triples = [
+        (0, 1, 5),
+        (0, 4, 2),
+        (0, 4, 5),
+        (3, 1, 2),
+        (3, 1, 5),
+        (3, 4, 2),
+    ]
+    rank3_norm = [tuple(sorted(t)) for t in rank3_triples]
+    assert derivative_rank_profile(6, rank3_norm) == ((4, 63),)
 
     # Prove 5 CCZ is strictly minimal for even-Dickson saturation at n=6:
     # Any 4-triple hypergraph without a deg<=1 vertex must be 2-regular (sum deg = 12 = 6*2).
@@ -657,10 +679,22 @@ def verify_theorem_5_1_gl7_phase_transition() -> dict[str, object]:
         x = Fraction(num, den)
         diff = poly_from_profile(profiles["O12"], x) - poly_from_profile(profiles["O11"], x)
         assert diff == x * (1 - x) * (1 - 32 * x)
-    # Exact tie at x = 1/32 (alpha = 7/2):
-    assert poly_from_profile(profiles["O12"], Fraction(1, 32)) == poly_from_profile(
-        profiles["O11"], Fraction(1, 32)
-    )
+    # Exact tie at x = 1/32 (alpha_c = 7/2): P_12(1/32) = P_11(1/32) = 65/1024 -> 1089 / 2^17
+    p12_crit = poly_from_profile(profiles["O12"], Fraction(1, 32))
+    p11_crit = poly_from_profile(profiles["O11"], Fraction(1, 32))
+    assert p12_crit == p11_crit == Fraction(65, 1024)
+    assert (Fraction(1, 1) + p12_crit) / 128 == Fraction(1089, 1 << 17)
+
+    # Verify exact double collision of O6 vs O8: P_8(x) - P_6(x) = (x - 1)(4x - 1)(8x - 1)
+    # colliding at BOTH x = 1/4 (alpha = 2) and x = 1/8 (alpha = 5/2, moment 127/4096)
+    for num, den in ((1, 2), (1, 4), (1, 6), (1, 8), (1, 16)):
+        x = Fraction(num, den)
+        diff68 = poly_from_profile(profiles["O8"], x) - poly_from_profile(profiles["O6"], x)
+        assert diff68 == (x - 1) * (4 * x - 1) * (8 * x - 1)
+        diff109 = poly_from_profile(profiles["O10"], x) - poly_from_profile(profiles["O9"], x)
+        assert diff109 == 4 * x * (1 - x) * (1 - 4 * x)
+    assert (Fraction(1, 1) + poly_from_profile(profiles["O6"], Fraction(1, 8))) / 128 == Fraction(127, 4096)
+    assert (Fraction(1, 1) + poly_from_profile(profiles["O8"], Fraction(1, 8))) / 128 == Fraction(127, 4096)
 
     # Verify exact M_2 collisions separated at alpha = 3:
     assert sre_moment_from_profile(7, profiles["O6"], 2) == sre_moment_from_profile(7, profiles["O8"], 2)

@@ -60,7 +60,7 @@ Through $n=7$, Cubic Norm Saturation, and Random-Alternating Concentration}}
 \maketitle
 
 \begin{abstract}
-We determine the exact extremal landscape of the Stabilizer R\'enyi Entropy (SRE) $M_\alpha(\ket{\psi_H})$ for $3$-uniform quantum hypergraph states across all R\'enyi orders $\alpha > 0$, resolving structural questions left open by recent derivative-rank analyses of hypergraph magic. First, we establish the exact all-$\alpha$ derivative-rank formula expressing $M_\alpha(\ket{\psi_H})$ solely in terms of the $\F_2$-rank spectrum of the directional alternating matrices $A_a \in \Alt_n(\F_2)$ ($a \in \F_2^n$), and prove a \emph{parity-split Dickson ceiling}: while odd $n$ satisfies $M_2 \le n - \log_2(3 - 2^{1-n})$, even $n$ obeys the strictly tighter bound $M_2 \le n - \log_2(5 - 4\cdot 2^{-n})$, a universal $\log_2(5/3) \approx 0.737$-bit parity deficit forced by the self-annihilation constraint $A_a a = 0$ together with Dickson's even-rank theorem. Second, we exhaustively classify all $65{,}536$ four-qubit Boolean hypergraph states ($\RM(4,4)/\RM(2,4)$) and all $1{,}024$ five-qubit $3$-uniform states: at $n=4$, adding a degree-$4$ $C^3 Z$ gate \emph{strictly lowers} $M_2$ from $\log_2(32/11)\approx 1.5406$ to $\log_2(512/197)\approx 1.3779$ (the \emph{4-qubit quartic magic paradox}), while at $n=5$ Hodge duality $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ collapses the space to $3$ orbits with $\max M_2 = \log_2(128/23)\approx 2.4764$. Third, we introduce the infinite finite-field cubic norm family $f_{3k}(x) = \Tr_{\F_{2^{3k}}/\F_2}(x^{1+2^k+2^{2k}})$ with constant derivative rank $2k$: at $k=2$ ($n=6$) it achieves \emph{exact $100\%$ even-parity Dickson saturation} ($2^{-M_2}=79/1024$, $M_2\approx 3.6962$) via a provably minimal $5$-$\mathrm{CCZ}$ realization, verified across all $6$ $\GL(6,2)$ orbits ($2^{20}$ states). Fourth, across all $12$ Cohen--Helminck $\GL(7,2)$ orbits of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states), we prove that the derivative-rank profile is a complete $\GL(n,2)$-orbit invariant for all $n \le 7$, uncover two exact $M_2$-collisions resolved at $\alpha \ne 2$, and discover a sharp \emph{R\'enyi-order phase transition at $\alpha_c = 7/2$}: a rare ($1.29\%$, $6$-$\mathrm{CCZ}$) orbit $\mathcal{O}_{12}$ uniquely maximizes $M_\alpha$ for $0 < \alpha < 7/2$, whereas the open dense ($39.42\%$, $8$-$\mathrm{CCZ}$) $G_2(2)$ orbit $\mathcal{O}_{11}$ uniquely maximizes $M_\alpha$ for all $\alpha > 7/2$, governed by the exact crossing polynomial $P_{12}(x) - P_{11}(x) = x(1-x)(1-32x)$ ($x = 4^{1-\alpha}$). Finally, we derive the exact closed-form random-alternating moment for every integer $\alpha \ge 2$---specializing at $\alpha=2$ to $\mathbb{E}[2^{-M_2}] = 7\cdot 2^{-n} - 14\cdot 4^{-n} + 8\cdot 8^{-n}$---proving that $\max M_2$ stays within $O(1)$ bits of the Dickson ceiling for all $n$ and that $\alpha = 2$ is the exact critical index separating bulk-dominated ($\alpha \le 2$) from identity-dominated ($\alpha > 2$) regimes. All algebraic theorems and finite-dimension certificates are machine-verified in standalone Lean~4.36.0 ($20$ declarations, $0$ \texttt{sorry}) and an AST-audited zero-float Python suite.
+We determine the exact extremal landscape of the Stabilizer R\'enyi Entropy (SRE) $M_\alpha(\ket{\psi_H})$ for $3$-uniform quantum hypergraph states across all R\'enyi orders $\alpha > 0$, resolving structural questions left open by recent derivative-rank analyses of hypergraph magic. First, building on the derivative-rank representation of $M_\alpha(\ket{\psi_H})$ in terms of the $\F_2$-ranks of the directional alternating matrices $A_a \in \Alt_n(\F_2)$ ($a \in \F_2^n$), we prove a sharp \emph{parity-split Dickson ceiling}: while odd $n$ satisfies $M_2 \le n - \log_2(3 - 2^{1-n})$, even $n$ obeys the strictly tighter bound $M_2 \le n - \log_2(5 - 4\cdot 2^{-n})$, a universal $\log_2(5/3) \approx 0.73697$-bit parity deficit forced by the self-annihilation constraint $A_a a = 0$ together with Dickson's even-rank theorem. Second, we exhaustively classify all $65{,}536$ four-qubit Boolean hypergraph states ($\RM(4,4)/\RM(2,4)$) and all $1{,}024$ five-qubit $3$-uniform states: at $n=4$, adding a degree-$4$ $C^3 Z$ gate \emph{strictly lowers} $M_2$ from $\log_2(32/11)\approx 1.54057$ to $\log_2(512/197)\approx 1.37795$ (the \emph{4-qubit quartic magic paradox}), while at $n=5$ Hodge duality $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ collapses the space to $3$ orbits with $\max M_2 = \log_2(128/23)\approx 2.47644$. Third, we introduce the infinite finite-field cubic norm family $f_{3k}(x) = \Tr_{\F_{2^{3k}}/\F_2}(x^{1+2^k+2^{2k}})$ with constant derivative rank $2k$: at $k=2$ ($n=6$) it achieves \emph{exact $100\%$ even-parity Dickson saturation} ($2^{-M_2}=79/1024$, $M_2\approx 3.69622$) across all $6$ $\GL(6,2)$ orbits ($2^{20}$ states), realized in the same $\GL(6,2)$-orbit by a provably minimal $5$-hyperedge coordinate $\mathrm{CCZ}$ hypergraph (whereas permitting $\mathrm{CNOT}$ conjugation lowers the alternating tensor rank to $3$ $\mathrm{CCZ}$ gates). Fourth, across all $12$ Cohen--Helminck $\GL(7,2)$ orbits of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states), we prove that the derivative-rank profile is a complete $\GL(n,2)$-orbit invariant for all $n \le 7$, uncover two exact $M_2$-collisions---including an exact double-collision pair $(\mathcal{O}_6,\mathcal{O}_8)$ tying at both $\alpha=2$ and $\alpha=5/2$---and discover a sharp \emph{R\'enyi-order phase transition at $\alpha_c = 7/2$}: a rare ($1.29\%$, $6$-hyperedge) orbit $\mathcal{O}_{12}$ uniquely maximizes $M_\alpha$ for $0 < \alpha < 7/2$, whereas the open dense ($39.42\%$, $8$-hyperedge) $G_2(2)$ orbit $\mathcal{O}_{11}$ uniquely maximizes $M_\alpha$ for all $\alpha > 7/2$, governed by $P_{12}(x) - P_{11}(x) = x(1-x)(1-32x)$ ($x = 4^{1-\alpha}$) with exact tie value $2^{-5/2\,M_{7/2}} = 1089/2^{17}$. Finally, we derive the exact closed-form random-alternating moment for every integer $\alpha \ge 2$---specializing at $\alpha=2$ to $\mathbb{E}[2^{-M_2}] = 7\cdot 2^{-n} - 14\cdot 4^{-n} + 8\cdot 8^{-n}$---pinning $\max M_2$ within $O(1)$ bits of the Dickson ceiling for all $n$, and prove via H\"older interpolation and Markov's inequality that for every real $\alpha > 2$ random hypergraph states saturate the deterministic ceiling $M_\alpha = n/(\alpha-1) - O_\alpha(2^{-(\alpha-2)n/2})$ with probability $1 - O_\alpha(2^{-(\alpha-2)n/2})$. Core structural identities (including $\F_2$ self-annihilation of arbitrary alternating trilinear forms), crossing factorizations, stochastic-dominance steps, and finite-dimension orbit/moment certificates are machine-verified in standalone Lean~4.36.0 ($27$ declarations, $0$ \texttt{sorry}), complemented by an AST-audited zero-float Python suite ($6/6$ \texttt{pytest}).
 \end{abstract}
 
 \section{Introduction}
@@ -69,41 +69,36 @@ We determine the exact extremal landscape of the Stabilizer R\'enyi Entropy (SRE
 Non-stabilizerness---colloquially \emph{quantum magic}---is the computational resource separating classically simulable stabilizer circuits from universal fault-tolerant quantum computation. Among computable magic monotones for pure $n$-qubit states $\ket{\psi}$, the \emph{Stabilizer R\'enyi Entropy} (SRE) introduced by Leone, Oliviero, and Hamma~\cite{leone2022stabilizer},
 \begin{equation}
 \label{eq:sre-def}
-M_\alpha(\ket{\psi}) \;=\; \frac{1}{1-\alpha}\log_2\!\left(\frac{1}{2^n}\sum_{P \in \mathcal{P}_n} \bra{\psi}P\ket{\psi}^{2\alpha}\right) \qquad (\alpha > 0,\;\alpha \ne 1),
+M_\alpha(\ket{\psi}) \;=\; \frac{1}{1-\alpha}\log_2\!\left(\frac{1}{2^n}\sum_{P \in \mathcal{P}_n} \bigl|\bra{\psi}P\ket{\psi}\bigr|^{2\alpha}\right) \qquad (\alpha > 0,\;\alpha \ne 1),
 \end{equation}
-with Shannon limit $M_1(\ket{\psi}) = -2^{-n}\sum_{P\in\mathcal{P}_n} \bra{\psi}P\ket{\psi}^2 \log_2 \bra{\psi}P\ket{\psi}^2$ and support limit $M_0(\ket{\psi}) = \log_2|\{P \in \mathcal{P}_n : \bra{\psi}P\ket{\psi}\ne 0\}| - n$, has become the central benchmark for many-body magic, magic-state distillation, and tensor-network complexity~\cite{haug2023quantifying,chen2024magic}.
+with Shannon limit $M_1(\ket{\psi}) = -2^{-n}\sum_{P\in\mathcal{P}_n} |\bra{\psi}P\ket{\psi}|^2 \log_2 |\bra{\psi}P\ket{\psi}|^2$ and support limit $M_0(\ket{\psi}) = \log_2|\{P \in \mathcal{P}_n : \bra{\psi}P\ket{\psi}\ne 0\}| - n$, has become a central benchmark for many-body magic, magic-state distillation, and tensor-network complexity~\cite{haug2023quantifying,chen2024magic}.
 
 A particularly rich yet algebraically tractable family of non-stabilizer states is the class of \emph{Boolean hypergraph states}~\cite{rossi2013quantum}
 \begin{equation}
 \label{eq:hypergraph-state}
 \ket{\psi_f} \;=\; \frac{1}{2^{n/2}}\sum_{x \in \F_2^n} (-1)^{f(x)}\ket{x},
 \end{equation}
-where $f : \F_2^n \to \F_2$ is a Boolean polynomial. Degree-$2$ polynomials yield graph (stabilizer) states with $M_\alpha = 0$; adding degree-$3$ monomials corresponds to applying $\mathrm{CCZ}$ gates and produces $3$-uniform hypergraph states $\ket{\psi_H}$ parameterized by alternating trilinear forms $H \in \mathcal{H}_3(n) \cong \Lambda^3(\F_2^n)^*$. Very recently, Kagamihara and Tsuchiya~\cite{kagamihara2026sre} connected the SRE of $3$-uniform hypergraph states to the ranks of their quadratic directional derivatives $D_a f(x) = f(x)+f(x+a)$ and evaluated SRE for structured families, while Chen et al.~\cite{chen2024magic} analyzed magic in hypergraph and diagonal states. However, four fundamental questions remained open:
+where $f : \F_2^n \to \F_2$ is a Boolean polynomial. Degree-$2$ polynomials yield graph (stabilizer) states with $M_\alpha = 0$; adding degree-$3$ monomials corresponds to applying $\mathrm{CCZ}$ gates and produces $3$-uniform hypergraph states $\ket{\psi_H}$ parameterized by alternating trilinear forms $H \in \mathcal{H}_3(n) \cong \Lambda^3(\F_2^n)^* \cong \RM(3,n)/\RM(2,n)$. Very recently, Kagamihara and Tsuchiya~\cite{kagamihara2026sre} expressed the SRE of $3$-uniform hypergraph states via the ranks of their quadratic directional derivatives $D_a f(x) = f(x)+f(x+a)$ and evaluated SRE for structured families, while Chen et al.~\cite{chen2024magic} analyzed magic in hypergraph and diagonal states. In parallel, classical coding theory and multilinear algebra classified $\GL(n,2)$ orbits of $\RM(3,n)/\RM(2,n) \cong \Lambda^3(\F_2^n)^*$ through $n \le 8$~\cite{schouten1931klassifizierung,revoy1979trivecteurs,cohen1988orbits,noui1994trivecteurs,hou1996gl,brier2003classification}. Bridging these two traditions resolves four open questions on the extremal magic landscape of hypergraph states:
 \begin{enumerate}
 \item What is the exact sharp upper bound on $M_\alpha(\ket{\psi_H})$ over all $3$-uniform hypergraphs on $n$ qubits, and when is it saturated?
-\item What are the exact extremal states, complete $\GL(n,2)$-orbit hierarchies, and minimal $\mathrm{CCZ}$-gate counts through $n=7$ (a space of $2^{35} \approx 3.44\times 10^{10}$ states)?
-\item Does a single hypergraph orbit simultaneously maximize $M_\alpha$ across all R\'enyi orders $\alpha > 0$, or can distinct orbits exchange optimality at a critical R\'enyi index $\alpha_c$?
-\item How close is a uniformly random $3$-uniform hypergraph state to the extremal ceiling across all integer orders $\alpha \ge 2$?
+\item What are the exact extremal states, complete $\GL(n,2)$-orbit SRE hierarchies, and minimal $\mathrm{CCZ}$ hyperedge counts through $n=7$ (a space of $2^{35} \approx 3.44\times 10^{10}$ states)?
+\item Does a single hypergraph orbit simultaneously maximize $M_\alpha$ across all R\'enyi orders $\alpha > 0$, or can distinct orbits exchange global optimality at a critical R\'enyi index $\alpha_c$?
+\item How close is a uniformly random $3$-uniform hypergraph state to the extremal ceiling across all real orders $\alpha \ge 2$?
 \end{enumerate}
 
-\paragraph{Main contributions.}
-We resolve all four questions with exact rational arithmetic, algebraic orbit classification, and formal machine verification:
+\paragraph{Main contributions and novelty boundary.}
+While Theorem~\ref{thm:dickson}(a) recalls and packages the all-$\alpha$ derivative-rank representation of Kagamihara and Tsuchiya~\cite{kagamihara2026sre} in self-contained form, our main contributions are five structural theorems:
 \begin{itemize}
-\item \textbf{Parity-split Dickson ceiling (Theorem~\ref{thm:dickson}).} We prove the exact all-$\alpha$ formula
-\[
-M_\alpha(\ket{\psi_H}) = \frac{1}{1-\alpha}\log_2\!\left(\frac{1}{2^n}\sum_{a \in \F_2^n} 2^{(1-\alpha)\rk(A_a)}\right), \qquad
-M_1(\ket{\psi_H}) = \frac{1}{2^n}\sum_{a \in \F_2^n} \rk(A_a),
-\]
-where $A_a \in \Alt_n(\F_2)$ is the alternating bilinear form of $D_a f$. Because $A_a a = 0$ identically and every alternating matrix over $\F_2$ has even rank~\cite{dickson1901linear}, $\rk(A_a) \le 2\lfloor(n-1)/2\rfloor$, splitting $n$ into two sharp ceilings:
-$M_2 \le n - \log_2(3 - 2^{1-n})$ for odd $n$, versus $M_2 \le n - \log_2(5 - 4\cdot 2^{-n})$ for even $n$---an asymptotic $\log_2(5/3) \approx 0.737$-bit parity gap.
-\item \textbf{Exact $n \le 5$ classification and the 4-qubit quartic magic paradox (Theorem~\ref{thm:n4n5}).} Exhausting all $32$ Clifford cosets of $\RM(4,4)/\RM(2,4)$ ($65{,}536$ states) proves that $2^{-M_2} \in \{1,\, 197/512,\, 11/32\}$ with multiplicities $(1, 16, 15)$: \emph{every} quartic $4$-qubit Boolean state has strictly \emph{less} magic ($M_2 = \log_2(512/197) \approx 1.3779$) than the $3$-qubit $\ket{\mathrm{CCZ}}$ state ($\log_2(32/11) \approx 1.5406$). At $n=5$, Hodge duality $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ reduces all $1{,}024$ hypergraphs to $3$ orbits with $\max M_2 = \log_2(128/23) \approx 2.4764$, strictly $\log_2(92/47)\approx 0.9690$ bits below odd-Dickson.
-\item \textbf{Infinite cubic norm family and exact $n=6$ Dickson saturation (Theorem~\ref{thm:cubic-norm}).} For every $k \ge 1$ ($n=3k$), the finite-field cubic norm $f_{3k}(x) = \Tr_{\F_{2^{3k}}/\F_2}(x^{1+2^k+2^{2k}})$ has constant derivative rank $\rk(A_a) = 2k$ for all $a \ne 0$. At $k=2$ ($n=6$), it saturates the even-parity Dickson ceiling identically ($2^{-M_2} = 79/1024$, $M_2 \approx 3.6962$) and admits a provably minimal $5$-$\mathrm{CCZ}$ realization (no $4$-triple hypergraph saturates). Across all $6$ $\GL(6,2)$ orbits ($2^{20}$ states), it yields a $+20.0\%$ magic-density boost over $\ket{\mathrm{CCZ}}^{\otimes 2}$.
-\item \textbf{Exact $n=7$ $\GL(7,2)$ orbit hierarchy and the $\alpha_c = 7/2$ R\'enyi phase transition (Theorem~\ref{thm:gl7}).} Evaluating the complete Cohen--Helminck $12$-orbit decomposition of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states) shows that (i) the derivative-rank profile is a \emph{complete $\GL(n,2)$-orbit invariant for all $n \le 7$}, (ii) $M_2$ alone suffers two exact collisions ($\mathcal{O}_6 \sim \mathcal{O}_8$ at $79/1024$, and $\mathcal{O}_9 \sim \mathcal{O}_{10}$ [Fano] at $29/512$, the latter crossing cleanly at $\alpha = 2$), and (iii) exactly \emph{two} orbits are Pareto-optimal across $\alpha \in (0,\infty)$: the rare ($1.29\%$, $6$-$\mathrm{CCZ}$) orbit $\mathcal{O}_{12}$ uniquely maximizes $M_\alpha$ for $0 < \alpha < 7/2$ (achieving $M_2 = \log_2(1024/37) \approx 4.7905$, a $+33.3\%$ density gain over $\ket{\mathrm{CCZ}}$), while the open dense ($39.42\%$, $8$-$\mathrm{CCZ}$) $G_2(2)$ orbit $\mathcal{O}_{11}$ uniquely maximizes $M_\alpha$ for all $\alpha > 7/2$, with exact polynomial crossing $P_{12}(x) - P_{11}(x) = x(1-x)(1-32x)$ ($x = 4^{1-\alpha}$).
-\item \textbf{Exact all-integer-$\alpha$ random-alternating moments and $\alpha=2$ criticality (Theorem~\ref{thm:random}).} Using alternating-matrix subspace counting (MacWilliams~\cite{macwilliams1969orthogonal}), we derive the closed-form moment $\mathbb{E}_{H \sim \mathcal{H}_3(n)}[2^{(1-\alpha)M_\alpha}]$ for every integer $\alpha \ge 2$. At $\alpha = 2$ this collapses to
+\item \textbf{Parity-split Dickson ceiling (Theorem~\ref{thm:dickson}(b)).} Combining the universal self-annihilation constraint $A_a a = 0$ with Dickson's even-rank theorem~\cite{dickson1901linear} forces $\rk(A_a) \le 2\lfloor(n-1)/2\rfloor$, splitting $n$ into two sharp ceilings:
+$M_2 \le n - \log_2(3 - 2^{1-n})$ for odd $n$, versus $M_2 \le n - \log_2(5 - 4\cdot 2^{-n})$ for even $n$---an asymptotic $\log_2(5/3) \approx 0.73697$-bit parity gap.
+\item \textbf{Exact $n \le 5$ classification and the 4-qubit quartic magic paradox (Theorem~\ref{thm:n4n5}).} Exhausting all $32$ Clifford cosets of $\RM(4,4)/\RM(2,4)$ ($65{,}536$ states) proves $2^{-M_2} \in \{1,\, 197/512,\, 11/32\}$ with multiplicities $(1, 16, 15)$: \emph{every} quartic $4$-qubit Boolean state has strictly \emph{less} magic ($M_2 = \log_2(512/197) \approx 1.37795$) than the $3$-qubit $\ket{\mathrm{CCZ}}$ state ($\log_2(32/11) \approx 1.54057$). At $n=5$, Hodge duality $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ reduces all $1{,}024$ hypergraphs to $3$ orbits with $\max M_2 = \log_2(128/23) \approx 2.47644$, strictly $\log_2(92/47)\approx 0.96897$ bits below odd-Dickson.
+\item \textbf{Infinite cubic norm family and exact $n=6$ Dickson saturation (Theorem~\ref{thm:cubic-norm}).} For every $k \ge 1$ ($n=3k$), the finite-field cubic norm $f_{3k}(x) = \Tr_{\F_{2^{3k}}/\F_2}(x^{1+2^k+2^{2k}})$ has constant derivative rank $\rk(A_a) = 2k$ for all $a \ne 0$. At $k=2$ ($n=6$), it saturates the even-parity Dickson ceiling identically ($2^{-M_2} = 79/1024$, $M_2 \approx 3.69622$). Across all $6$ $\GL(6,2)$ orbits ($2^{20}$ states), the saturating orbit $\mathcal{O}_5$ admits a provably minimal $5$-hyperedge coordinate $\mathrm{CCZ}$ representative $f_6^{(5)}$ (no $4$-triple coordinate hypergraph saturates; permitting $\mathrm{CNOT}$ conjugation lowers the alternating tensor rank to $3$ $\mathrm{CCZ}$ gates), delivering a $+20.0\%$ magic-density boost over $\ket{\mathrm{CCZ}}^{\otimes 2}$.
+\item \textbf{Exact $n=7$ $\GL(7,2)$ orbit hierarchy, double collisions, and the $\alpha_c = 7/2$ R\'enyi phase transition (Theorem~\ref{thm:gl7}).} Evaluating the complete Cohen--Helminck $12$-orbit decomposition of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states) shows that (i) the derivative-rank profile is a \emph{complete $\GL(n,2)$-orbit invariant for all $n \le 7$}, (ii) $M_2$ alone suffers two exact collisions---$\mathcal{O}_6 \sim \mathcal{O}_8$ (which in fact \emph{double-collides} at both $\alpha = 2$ and $\alpha = 5/2$ via $P_8(x)-P_6(x)=(x-1)(4x-1)(8x-1)$) and $\mathcal{O}_9 \sim \mathcal{O}_{10}$ [Fano] (crossing uniquely at $\alpha = 2$)---and (iii) exactly \emph{two} orbits are Pareto-optimal across $\alpha \in (0,\infty)$: the rare ($1.29\%$, $6$-hyperedge) orbit $\mathcal{O}_{12}$ uniquely maximizes $M_\alpha$ for $0 < \alpha < 7/2$ (reaching $M_2 = \log_2(1024/37) \approx 4.79055$, a $+33.3\%$ density gain over $\ket{\mathrm{CCZ}}$), while the open dense ($39.42\%$, $8$-hyperedge) $G_2(2)$ orbit $\mathcal{O}_{11}$ uniquely maximizes $M_\alpha$ for all $\alpha > 7/2$, with exact crossing polynomial $P_{12}(x) - P_{11}(x) = x(1-x)(1-32x)$ ($x = 4^{1-\alpha}$) and exact tie $2^{-5/2\,M_{7/2}} = 1089/2^{17} = 33^2/2^{17}$.
+\item \textbf{Exact all-integer-$\alpha$ random-alternating moments and real-$\alpha > 2$ concentration (Theorem~\ref{thm:random}).} Using alternating-matrix subspace counting (MacWilliams~\cite{macwilliams1969orthogonal}), we derive the closed-form moment $\mathbb{E}_{H \sim \mathcal{H}_3(n)}[2^{(1-\alpha)M_\alpha}]$ for every integer $\alpha \ge 2$. At $\alpha = 2$ this collapses to
 \[
 \mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{-M_2(\ket{\psi_H})}\right] \;=\; \frac{7}{2^n} - \frac{14}{4^n} + \frac{8}{8^n},
 \]
-pinning $\max M_2$ within $\log_2(7/5) \approx 0.485$ bits (even $n$) and $\log_2(7/3) \approx 1.222$ bits (odd $n$) of the Dickson ceiling for all $n$, while proving that for every $\alpha > 2$ the identity Pauli term $2^{-n}$ exponentially dominates the $O(2^{-(\alpha-1)n})$ bulk.
+pinning $\max M_2$ within $\log_2(7/5) \approx 0.48543$ bits (even $n$) and $\log_2(7/3) \approx 1.22239$ bits (odd $n$) of the Dickson ceiling for all $n$. By H\"older interpolation and Markov's inequality, for every real $\alpha > 2$ the bulk expectation is $O_\alpha(2^{-(\alpha-1)n})$, proving that random hypergraph states concentrate near the deterministic upper bound $M_\alpha(\ket{\psi_H}) = \frac{n}{\alpha-1} - O_\alpha(2^{-(\alpha-2)n/2})$ with probability $1 - O_\alpha(2^{-(\alpha-2)n/2})$.
 \end{itemize}
 
 \section{Derivative-Rank Formula and Parity-Split Dickson Ceilings}
@@ -123,13 +118,13 @@ where $T_H(w,u,v) = 1$ iff $\{w,u,v\} \in E(H)$ (with $T_H = 0$ whenever two arg
 \label{eq:self-annihilate}
 (A_a a)_u \;=\; \sum_{v,w} a_v a_w T_H(w, u, v) \;=\; \sum_{v < w} a_v a_w \bigl(T_H(w,u,v) + T_H(v,u,w)\bigr) \;=\; 0 \pmod 2.
 \end{equation}
-Thus $a \in \ker(A_a)$ automatically for every $a \in \F_2^n$.
+Thus $a \in \ker(A_a)$ automatically for every $a \in \F_2^n$ (machine-verified over arbitrary $n$ and $a \in \F_2^n$ in Lean~4 as \texttt{alt\_\allowbreak trilinear\_\allowbreak self\_\allowbreak annihilation\_\allowbreak gf2}).
 
 \begin{theorem}[All-$\alpha$ Derivative-Rank Formula and Parity-Split Dickson Ceiling]
 \label{thm:dickson}
 Let $H \in \mathcal{H}_3(n)$ with directional alternating matrices $A_a \in \Alt_n(\F_2)$, and let $r_a = \rk_{\F_2}(A_a)$.
 \begin{enumerate}
-\item[(a)] For every $\alpha > 0$ ($\alpha \ne 1$),
+\item[(a)] (Derivative-rank formula~\cite{kagamihara2026sre}.) For every $\alpha > 0$ ($\alpha \ne 1$),
 \begin{equation}
 \label{eq:all-alpha}
 M_\alpha(\ket{\psi_H}) \;=\; \frac{1}{1-\alpha}\log_2\!\left(\frac{1}{2^n}\sum_{a \in \F_2^n} 2^{(1-\alpha) r_a}\right),
@@ -139,13 +134,13 @@ while in the limits $\alpha \to 1$ and $\alpha \to 0$,
 M_1(\ket{\psi_H}) = \frac{1}{2^n}\sum_{a \in \F_2^n} r_a, \qquad
 M_0(\ket{\psi_H}) = \log_2\!\left(\frac{1}{2^n}\sum_{a \in \F_2^n} 2^{r_a}\right).
 \]
-In particular, $M_\alpha(\ket{\psi_H})$ is invariant under the full affine Clifford action of $\GL(n,2)$ on $\Lambda^3(\F_2^n)^*$ and under adding any quadratic/linear phase polynomial $q \in \RM(2,n)$.
-\item[(b)] For every $a \in \F_2^n$, $r_a$ is even and satisfies $r_a \le r_{\max}(n) := 2\lfloor(n-1)/2\rfloor$. Consequently, for every $H \in \mathcal{H}_3(n)$ and $\alpha > 1$,
+In particular, $M_\alpha(\ket{\psi_H})$ is invariant under linear coordinate transformations $\GL(n,2)$ acting on $\Lambda^3(\F_2^n)^*$ (implemented by $\mathrm{CNOT}$ circuits) and under adding any quadratic/linear phase polynomial $q \in \RM(2,n)$ (diagonal Clifford gates).
+\item[(b)] (Parity-split Dickson ceiling.) For every $a \in \F_2^n$, $r_a$ is even and satisfies $r_a \le r_{\max}(n) := 2\lfloor(n-1)/2\rfloor$. Consequently, for every $H \in \mathcal{H}_3(n)$ and every $\alpha > 0$ ($\alpha \ne 1$),
 \begin{equation}
 \label{eq:dickson-all-alpha}
-M_\alpha(\ket{\psi_H}) \;\le\; \frac{1}{1-\alpha}\log_2\!\left(\frac{1 + (2^n - 1)\,2^{(1-\alpha) r_{\max}(n)}}{2^n}\right).
+M_\alpha(\ket{\psi_H}) \;\le\; \frac{1}{1-\alpha}\log_2\!\left(\frac{1 + (2^n - 1)\,2^{(1-\alpha) r_{\max}(n)}}{2^n}\right),
 \end{equation}
-Specializing to $\alpha = 2$ yields the \emph{parity-split Dickson ceiling}:
+with $M_1(\ket{\psi_H}) \le (1 - 2^{-n}) r_{\max}(n)$. Specializing to $\alpha = 2$ yields the \emph{parity-split Dickson ceiling}:
 \begin{equation}
 \label{eq:dickson-parity}
 M_2(\ket{\psi_H}) \;\le\;
@@ -165,11 +160,11 @@ For any Pauli operator $P_{a,b} = i^{a\cdot b} X^a Z^b$ ($a,b \in \F_2^n$), dire
 \]
 Because $D_a f(x)$ is a quadratic Boolean function with alternating bilinear form $A_a$, Dickson's classification of quadratic forms over $\F_2$~\cite{dickson1901linear} implies that $r_a = \rk_{\F_2}(A_a)$ is even and that the Walsh--Hadamard transform of $(-1)^{D_a f}$ is flat on an affine subspace of size $2^{r_a}$: precisely $2^{r_a}$ vectors $b \in \F_2^n$ satisfy $|\bra{\psi_H} P_{a,b}\ket{\psi_H}| = 2^{-r_a/2}$, while the remaining $2^n - 2^{r_a}$ vectors satisfy $\bra{\psi_H} P_{a,b}\ket{\psi_H} = 0$. Summing $|\bra{\psi_H} P_{a,b}\ket{\psi_H}|^{2\alpha}$ over $b \in \F_2^n$ therefore yields $2^{r_a} \cdot 2^{-\alpha r_a} = 2^{(1-\alpha)r_a}$ for each fixed $a$, and substituting into~\eqref{eq:sre-def} gives~\eqref{eq:all-alpha} (and its $\alpha \to 1, 0$ limits by L'H\^opital's rule).
 
-Adding $q \in \RM(2,n)$ shifts $D_a f$ by a linear function without altering $A_a$, and acting by $g \in \GL(n,2)$ conjugates $A_a \mapsto g^\top A_{ga} g$, preserving the multiset $\{r_a\}_{a \in \F_2^n}$. By~\eqref{eq:self-annihilate}, $a \in \ker(A_a)$ for every $a \ne 0$, forcing $r_a \le n-1$; since $r_a$ is even, $r_a \le 2\lfloor(n-1)/2\rfloor = r_{\max}(n)$. For $\alpha > 1$, $t \mapsto 2^{(1-\alpha)t}$ is strictly decreasing, so setting $r_a = r_{\max}(n)$ for all $2^n - 1$ nonzero $a$ minimizes the argument of $\log_2$ and maximizes $M_\alpha$, yielding~\eqref{eq:dickson-all-alpha}. At $\alpha=2$, $2^{-r_{\max}} = 2^{1-n}$ for odd $n$ gives $2^{-n}(1 + (2^n-1)2^{1-n}) = 2^{-n}(3 - 2^{1-n})$, whereas $2^{-r_{\max}} = 2^{2-n}$ for even $n$ gives $2^{-n}(1 + (2^n-1)2^{2-n}) = 2^{-n}(5 - 4\cdot 2^{-n})$.
+Adding $q \in \RM(2,n)$ shifts $D_a f$ by a linear function without altering $A_a$, and acting by $g \in \GL(n,2)$ conjugates $A_a \mapsto g^\top A_{ga} g$, preserving the multiset $\{r_a\}_{a \in \F_2^n}$. By~\eqref{eq:self-annihilate}, $a \in \ker(A_a)$ for every $a \ne 0$, forcing $r_a \le n-1$; since $r_a$ is even, $r_a \le 2\lfloor(n-1)/2\rfloor = r_{\max}(n)$. For $\alpha > 1$, $t \mapsto 2^{(1-\alpha)t}$ is strictly decreasing while $1/(1-\alpha) < 0$; for $0 < \alpha < 1$, $t \mapsto 2^{(1-\alpha)t}$ is strictly increasing while $1/(1-\alpha) > 0$. In both regimes, setting $r_a = r_{\max}(n)$ for all $2^n - 1$ nonzero $a$ maximizes $M_\alpha$, yielding~\eqref{eq:dickson-all-alpha} (and $M_1 \le (1-2^{-n})r_{\max}(n)$ at $\alpha = 1$). At $\alpha=2$, $2^{-r_{\max}} = 2^{1-n}$ for odd $n$ gives $2^{-n}(1 + (2^n-1)2^{1-n}) = 2^{-n}(3 - 2^{1-n})$, whereas $2^{-r_{\max}} = 2^{2-n}$ for even $n$ gives $2^{-n}(1 + (2^n-1)2^{2-n}) = 2^{-n}(5 - 4\cdot 2^{-n})$.
 \end{proof}
 
 \begin{remark}[Structure of the parity split]
-For $n=3$, $r_{\max}(3)=2$ and $\ket{\mathrm{CCZ}}$ ($f = x_0 x_1 x_2$) has $r_a = 2$ for all $7$ nonzero $a \in \F_2^3$, saturating~\eqref{eq:dickson-parity} with $2^{-M_2} = 11/32$ ($M_2 = \log_2(32/11) \approx 1.54057$). The strict inequality $3\cdot 2^{n-1}-1 < 5\cdot 2^{n-1}-2$ for all $n \ge 2$ is formalized in Lean~4 as \texttt{dickson\_even\_strictly\_tighter}, and the self-annihilation and parity split as \texttt{alt\_trilinear\_contraction\_annihilates\_dir} and \texttt{max\_even\_rank\_parity\_split}.
+For $n=3$, $r_{\max}(3)=2$ and $\ket{\mathrm{CCZ}}$ ($f = x_0 x_1 x_2$) has $r_a = 2$ for all $7$ nonzero $a \in \F_2^3$, saturating~\eqref{eq:dickson-parity} with $2^{-M_2} = 11/32$ ($M_2 = \log_2(32/11) \approx 1.54057$). The strict inequality $3\cdot 2^{n-1}-1 < 5\cdot 2^{n-1}-2$ for all $n \ge 2$ and the parity split of $2\lfloor(n-1)/2\rfloor$ are formalized in Lean~4 as \texttt{dickson\_\allowbreak even\_\allowbreak strictly\_\allowbreak tighter} and \texttt{max\_\allowbreak even\_\allowbreak rank\_\allowbreak parity\_\allowbreak split}.
 \end{remark}
 
 \section{Exact Classification for $n \le 5$ and the 4-Qubit Quartic Paradox}
@@ -185,7 +180,7 @@ At $n=4$, a natural intuition from circuit synthesis is that introducing a highe
 \[
 2^{-M_2} \;\in\; \left\{1 \text{ (mult.\ } 1\text{)},\;\; \frac{197}{512} \text{ (mult.\ } 16\text{)},\;\; \frac{11}{32} \text{ (mult.\ } 15\text{)}\right\}.
 \]
-Specifically: the $15$ nonzero cubic cosets all lie in the single $\GL(4,2)$ orbit of $\ket{\mathrm{CCZ}}\otimes\ket{+}$ ($M_2 = \log_2(32/11) \approx 1.54057$), whereas \emph{all $16$ quartic cosets} ($\deg(f)=4$) share the exact value $2^{-M_2} = 197/512$ ($M_2 = \log_2(512/197) \approx 1.37793 < 1.54057$). Thus adding $C^3 Z$ strictly lowers $M_2$ by $\log_2(197/176) \approx 0.16264$ bits, and no $4$-qubit Boolean hypergraph state attains the even-Dickson ceiling $\log_2(64/19) \approx 1.75207$.
+Specifically: the $15$ nonzero cubic cosets all lie in the single $\GL(4,2)$ orbit of $\ket{\mathrm{CCZ}}\otimes\ket{+}$ ($M_2 = \log_2(32/11) \approx 1.54057$), whereas \emph{all $16$ quartic cosets} ($\deg(f)=4$) share the exact value $2^{-M_2} = 197/512$ ($M_2 = \log_2(512/197) \approx 1.37795 < 1.54057$). Thus adding $C^3 Z$ strictly lowers $M_2$ by $\log_2(197/176) \approx 0.16262$ bits, and no $4$-qubit Boolean hypergraph state attains the even-Dickson ceiling $\log_2(64/19) \approx 1.75207$.
 \item[(b)] \textbf{Exact $n=5$ Hodge-duality exhaustion.} Under $\GL(5,2)$, Hodge duality $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ bijects $3$-uniform hypergraphs with $5 \times 5$ alternating matrices, whose only possible even ranks are $0, 2, 4$. Consequently, all $2^{10} = 1{,}024$ five-qubit $3$-uniform hypergraphs partition into exactly $3$ orbits:
 \begin{center}
 \begin{tabular}{@{}lcclcr@{}}
@@ -203,17 +198,17 @@ Thus $\max_{H \in \mathcal{H}_3(5)} M_2(\ket{\psi_H}) = \log_2(128/23) \approx 2
 \end{theorem}
 
 \begin{proof}
-For (a), the quotient $\RM(4,4)/\RM(2,4)$ has dimension $\binom{4}{3}+\binom{4}{4}=5$ ($32$ cosets). Since quadratic phases preserve $M_\alpha$, evaluating exact integer Walsh--Hadamard transforms on all $32$ coset representatives exhausts all $65{,}536$ states. Every nonzero cubic form on $\F_2^4$ is Hodge-dual to a nonzero covector in $(\F_2^4)^*$, forming one $\GL(4,2)$ orbit of size $15$ equivalent to $x_0 x_1 x_2$. For any quartic coset $f = x_0 x_1 x_2 x_3 + c(x)$, a linear translation $x \mapsto x + v$ eliminates any cubic term $c(x)$ up to quadratic terms, so all $16$ quartic cosets are affine-equivalent to $x_0 x_1 x_2 x_3$! Its exact Pauli spectrum has $|\bra{\psi}P_{a,b}\ket{\psi}| \in \{0, 1/8, 1/4, 3/4, 1\}$, yielding $\frac{1}{16}\sum_{a,b} \Xi(a,b)^4 = 197/512$ (a striking numerical coincidence: $197/512$ also equals the uniform mean of $2^{-M_2}$ over $\mathcal{H}_3(4)$ by Theorem~\ref{thm:random}).
+For (a), the quotient $\RM(4,4)/\RM(2,4)$ has dimension $\binom{4}{3}+\binom{4}{4}=5$ ($32$ cosets). Since quadratic phases preserve $M_\alpha$, evaluating exact integer Walsh--Hadamard transforms on all $32$ coset representatives exhausts all $65{,}536$ states. Every nonzero cubic form on $\F_2^4$ is Hodge-dual to a nonzero covector in $(\F_2^4)^*$, forming one $\GL(4,2)$ orbit of size $15$ equivalent to $x_0 x_1 x_2$. For any quartic coset $f = x_0 x_1 x_2 x_3 + c(x)$, a linear translation $x \mapsto x + v$ eliminates any cubic term $c(x)$ up to quadratic terms, so all $16$ quartic cosets are affine-equivalent to $x_0 x_1 x_2 x_3$. For every nonzero $a \in \F_2^4$, $D_a(x_0 x_1 x_2 x_3)$ is supported on the $2$ points $\{1111,\, 1111 \oplus a\}$, so its integer Walsh--Hadamard entries lie in $\{0, \pm 4, \pm 12, \pm 16\}$ and $|\bra{\psi}P_{a,b}\ket{\psi}| \in \{0, 1/4, 3/4, 1\}$, yielding $\frac{1}{16}\sum_{a,b} |\Xi(a,b)|^4 = 197/512$ (a striking numerical coincidence: $197/512$ also equals the uniform mean of $2^{-M_2}$ over $\mathcal{H}_3(4)$ by Theorem~\ref{thm:random}).
 
-For (b), $\dim \Lambda^3(\F_2^5) = \binom{5}{3} = 10$ and $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ is $\GL(5,2)$-equivariant up to determinant (trivial over $\F_2$). The counts of $5\times 5$ alternating matrices over $\F_2$ of rank $0, 2, 4$ are $1$, $\binom{5}{2}_2 = 155$, and $1024 - 1 - 155 = 868$~\cite{macwilliams1969orthogonal}. For the rank-$4$ representative $x_0 x_1 x_2 + x_0 x_3 x_4$, $A_a$ has rank $4$ iff $a_0 = 1$ ($16$ vectors) and rank $2$ iff $a_0 = 0, a \ne 0$ ($15$ vectors), giving $2^{-M_2} = \frac{1}{32}(1 + 15/4 + 16/16) = 23/128$. Both exact exhaustions are certified by our zero-float verifier and Lean~4 (\texttt{n4\_quartic\_strictly\_below\_ccz}, \texttt{n5\_hodge\_orbit\_exhaustion}).
+For (b), $\dim \Lambda^3(\F_2^5) = \binom{5}{3} = 10$ and $\Lambda^3(\F_2^5) \cong \Lambda^2(\F_2^5)^*$ is $\GL(5,2)$-equivariant up to determinant (trivial over $\F_2$). The counts of $5\times 5$ alternating matrices over $\F_2$ of rank $0, 2, 4$ are $1$, $\binom{5}{2}_2 = 155$, and $1024 - 1 - 155 = 868$~\cite{macwilliams1969orthogonal}. For the rank-$4$ representative $x_0 x_1 x_2 + x_0 x_3 x_4$, $A_a$ has rank $4$ iff $a_0 = 1$ ($16$ vectors) and rank $2$ iff $a_0 = 0, a \ne 0$ ($15$ vectors), giving $2^{-M_2} = \frac{1}{32}(1 + 15/4 + 16/16) = 23/128$. Both exact exhaustions are certified by our zero-float verifier and checked in Lean~4 (\texttt{n4\_\allowbreak quartic\_\allowbreak strictly\_\allowbreak below\_\allowbreak ccz}, \texttt{n5\_\allowbreak hodge\_\allowbreak orbit\_\allowbreak exhaustion}).
 \end{proof}
 
 \section{Infinite Cubic Norm Family and Exact $n=6$ Dickson Saturation}
 \label{sec:n6}
 
-Since $n=4$ and $n=5$ both fail to saturate the Dickson ceiling~\eqref{eq:dickson-parity}, a natural question is whether saturation occurs for any $n > 3$. We construct an explicit infinite algebraic family that achieves constant nonzero derivative rank in every dimension $n = 3k$, and proves that $n=6$ ($k=2$) achieves \emph{exact $100\%$ even-parity Dickson saturation}.
+Since $n=4$ and $n=5$ both fail to saturate the Dickson ceiling~\eqref{eq:dickson-parity}, a natural question is whether saturation occurs for any $n > 3$. We construct an explicit infinite algebraic family that achieves constant nonzero derivative rank in every dimension $n = 3k$, and prove that $n=6$ ($k=2$) achieves \emph{exact $100\%$ even-parity Dickson saturation}.
 
-\begin{theorem}[Finite-Field Cubic Norm Family, $5$-$\mathrm{CCZ}$ Minimality, and Exact $\GL(6,2)$ Classification]
+\begin{theorem}[Finite-Field Cubic Norm Family, $5$-Hyperedge Minimality, and Exact $\GL(6,2)$ Classification]
 \label{thm:cubic-norm}
 \leavevmode
 \begin{enumerate}
@@ -228,13 +223,13 @@ For every nonzero $a \in \F_{2^{3k}}^\times$, the directional alternating form $
 2^{-M_2(\ket{\psi_{f_{3k}}})} \;=\; \frac{2^{2k} + 2^{3k} - 1}{2^{5k}}, \qquad
 M_1(\ket{\psi_{f_{3k}}}) \;=\; 2k\left(1 - 2^{-3k}\right).
 \end{equation}
-\item[(b)] \textbf{Exact $n=6$ even-Dickson saturation and provable $5$-$\mathrm{CCZ}$ minimality.} At $k=2$ ($n=6$), $2k = 4 = r_{\max}(6)$, so $\ket{\psi_{f_6}}$ \emph{exactly saturates} the even-parity Dickson ceiling~\eqref{eq:dickson-parity} with constant rank profile $\{(4, 63)\}$ and $2^{-M_2} = 79/1024$ ($M_2 = \log_2(1024/79) \approx 3.69620$). Identifying $\F_{64} \cong \F_4^3$ via $\F_4 = \F_2[\omega]/(\omega^2+\omega+1)$ yields the explicit $5$-$\mathrm{CCZ}$ realization
+\item[(b)] \textbf{Exact $n=6$ even-Dickson saturation and coordinate vs.\ CNOT-assisted $\mathrm{CCZ}$ minimality.} At $k=2$ ($n=6$), $2k = 4 = r_{\max}(6)$, so $\ket{\psi_{f_6}}$ \emph{exactly saturates} the even-parity Dickson ceiling~\eqref{eq:dickson-parity} with constant rank profile $\{(4, 63)\}$ and $2^{-M_2} = 79/1024$ ($M_2 = \log_2(1024/79) \approx 3.69622$). Across $\Lambda^3(\F_2^6)^*$, the split $\F_4$-product projection ($\F_4 = \F_2[\omega]/(\omega^2+\omega+1)$)
 \begin{align}
 \label{eq:f6-5ccz}
 f_6^{(5)}(x) &\;=\; \mathrm{Re}_{\F_4/\F_2}\!\bigl((x_0+\omega x_3)(x_1+\omega x_4)(x_2+\omega x_5)\bigr) \nonumber\\
-&\;=\; x_0 x_1 x_2 + x_0 x_4 x_5 + x_1 x_3 x_5 + x_2 x_3 x_4 + x_3 x_4 x_5.
+&\;=\; x_0 x_1 x_2 + x_0 x_4 x_5 + x_1 x_3 x_5 + x_2 x_3 x_4 + x_3 x_4 x_5
 \end{align}
-Moreover, \emph{$5$ $\mathrm{CCZ}$ gates is strictly minimal}: no $4$-triple $3$-uniform hypergraph on $6$ qubits achieves constant rank $4$.
+has the same constant rank profile $\{(4,63)\}$ and therefore lies in the same unique $\GL(6,2)$ orbit $\mathcal{O}_5$ as $f_6$ modulo $\RM(2,6)$ (note that $N_{\F_{64}/\F_4}(x)$ and $z_0 z_1 z_2$ are not $\GL(3,4)$-equivalent over $\F_4$, only $\GL(6,2)$-equivalent over $\F_2$). Among \emph{pure coordinate $3$-uniform hypergraphs} $H \in \mathcal{H}_3(6)$ (standard computational-basis $\mathrm{CCZ}$ circuits without $\mathrm{CNOT}$ basis change), \emph{$5$ hyperedges ($\mathrm{CCZ}$ gates) is strictly minimal}: no $4$-triple hypergraph on $6$ vertices achieves constant rank $4$. When $\mathrm{CNOT}$ ($\GL(6,2)$) conjugation is permitted, $\mathcal{O}_5$ has alternating tensor rank $3$, realized using only $3$ $\mathrm{CCZ}$ gates via $e_0\wedge e_1\wedge e_2 + e_3\wedge e_4\wedge e_5 + (e_0+e_3)\wedge(e_1+e_4)\wedge(e_2+e_5)$.
 \item[(c)] \textbf{Complete $\GL(6,2)$ orbit hierarchy ($2^{20} = 1{,}048{,}576$ states).} Table~\ref{tab:gl6} classifies all $6$ $\GL(6,2)$ orbits of $\Lambda^3(\F_2^6)$: the Dickson-saturating orbit $\mathcal{O}_5$ comprises $15.89\%$ of $\mathcal{H}_3(6)$, strictly outperforms the generic ($44.70\%$) orbit $\mathcal{O}_6$, and delivers a $+20.0\%$ magic-density boost per qubit over $\ket{\mathrm{CCZ}}^{\otimes 2}$ ($\mathcal{O}_4$).
 \end{enumerate}
 \end{theorem}
@@ -247,14 +242,14 @@ T(a, au, av) \;=\; \Tr_{\F_{2^{3k}}/\F_2}\!\bigl(\lambda (u v^{2^k} + u^{2^k} v)
 \]
 By nondegeneracy of $\Tr_{\F_{2^{3k}}/\F_2}$ and $\lambda \ne 0$, this vanishes for all $v \in \F_{2^{3k}}$ iff $u^{2^{2k}} + u^{2^k} = (u^{2^k} + u)^{2^k} = 0$, i.e., iff $u \in \F_{2^k}$. Scaling back gives $\ker(A_a) = a \cdot \F_{2^k}$ of $\F_2$-dimension $k$, so $\rk_{\F_2}(A_a) = 3k - k = 2k$ for every $a \ne 0$. Substituting $r_a = 2k$ ($a \ne 0$) into Theorem~\ref{thm:dickson}(a) yields~\eqref{eq:cubic-norm-sre}.
 
-For (b), expanding $(x_0+\omega x_3)(x_1+\omega x_4)(x_2+\omega x_5)$ in $\F_4 = \F_2[\omega]/(\omega^2+\omega+1)$ using $\omega^2 = \omega + 1$ and $\omega^3 = 1$, the coefficient of $1$ (the $\F_2$-projection $\mathrm{Re}_{\F_4/\F_2}$) is precisely the $5$-monomial sum~\eqref{eq:f6-5ccz}, whose derivative rank profile is verified directly to be $\{(4,63)\}$. To prove $5$-$\mathrm{CCZ}$ minimality: any $4$-triple hypergraph on $6$ vertices has sum of vertex degrees $\sum_{v=0}^5 \deg(v) = 3 \times 4 = 12$. If any vertex $v$ had $\deg(v) \le 1$, then $A_{e_v}$ would contain at most one edge and hence $\rk(A_{e_v}) \le 2 < 4$. Thus any $4$-triple candidate with constant rank $4$ must be $2$-regular ($\deg(v)=2$ for all $v$). Exhaustive check of all $75$ two-regular $4$-triple hypergraphs on $6$ vertices shows every one has profile either $\{(0,1),(2,30),(4,32)\}$ or $\{(2,7),(4,56)\}$, never $\{(4,63)\}$.
+For (b), expanding $(x_0+\omega x_3)(x_1+\omega x_4)(x_2+\omega x_5)$ in $\F_4 = \F_2[\omega]/(\omega^2+\omega+1)$ using $\omega^2 = \omega + 1$ and $\omega^3 = 1$, the coefficient of $1$ ($\mathrm{Re}_{\F_4/\F_2}$) is precisely the $5$-monomial sum~\eqref{eq:f6-5ccz}, whose derivative rank profile is verified directly to be $\{(4,63)\}$. Because Table~\ref{tab:gl6} has a unique $\GL(6,2)$-orbit $\mathcal{O}_5$ with profile $\{(4,63)\}$, $f_6^{(5)}$ and $f_6$ (as well as the rank-$3$ form $e_0\wedge e_1\wedge e_2 + e_3\wedge e_4\wedge e_5 + (e_0+e_3)\wedge(e_1+e_4)\wedge(e_2+e_5)$, whose coordinate expansion has $6$ triples and verified profile $\{(4,63)\}$) all lie in $\mathcal{O}_5$. To prove $5$-hyperedge minimality for coordinate hypergraphs: any $4$-triple hypergraph on $6$ vertices has sum of vertex degrees $\sum_{v=0}^5 \deg(v) = 3 \times 4 = 12$. If any vertex $v$ had $\deg(v) \le 1$, then $A_{e_v}$ would contain at most one edge and hence $\rk(A_{e_v}) \le 2 < 4$. Thus any $4$-triple candidate with constant rank $4$ must be $2$-regular ($\deg(v)=2$ for all $v$). Exhaustive check of all $75$ two-regular $4$-triple hypergraphs on $6$ vertices shows every one has profile either $\{(0,1),(2,30),(4,32)\}$ or $\{(2,7),(4,56)\}$, never $\{(4,63)\}$.
 
-For (c), the six $\GL(6,2)$ orbits of $\Lambda^3(\F_2^6)$ follow the classical classification of alternating $3$-forms in dimension $6$~\cite{schouten1931klassifizierung,revoy1979trivecteurs,cohen1988orbits}. Our verifier independently confirms all six distinct profiles, orbit-size sum $\sum |\mathcal{O}_i| = 2^{20}$, divisibility of $|\GL(6,2)| = 20{,}158{,}709{,}760$ by every $|\mathcal{O}_i|$, and exact agreement of the weighted averages with the universal random-alternating moments at both $\alpha=2$ ($3473/32768$) and $\alpha=3$ ($122299/4194304$) (also formalized in Lean~4 as \texttt{gl6\_orbit\_exhaustion}, \texttt{gl6\_exact\_moments\_and\_saturation}, \texttt{gl6\_alpha3\_exact\_cross\_check}).
+For (c), the six $\GL(6,2)$ orbits of $\Lambda^3(\F_2^6)$ follow the classical classification of alternating $3$-forms in dimension $6$~\cite{schouten1931klassifizierung,revoy1979trivecteurs,cohen1988orbits,hou1996gl}. Our verifier independently confirms all six pairwise-distinct profiles, orbit-size sum $\sum |\mathcal{O}_i| = 2^{20}$, divisibility of $|\GL(6,2)| = 20{,}158{,}709{,}760$ by every $|\mathcal{O}_i|$, and exact agreement of the weighted averages with the universal random-alternating moments at both $\alpha=2$ ($3473/32768$) and $\alpha=3$ ($122299/4194304$) (checked in Lean~4 by \texttt{gl6\_\allowbreak orbit\_\allowbreak exhaustion}, \texttt{gl6\_\allowbreak exact\_\allowbreak moments\_\allowbreak and\_\allowbreak saturation}, \texttt{gl6\_\allowbreak alpha3\_\allowbreak exact\_\allowbreak cross\_\allowbreak check}).
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Complete $\GL(6,2)$-orbit classification of $\Lambda^3(\F_2^6)$ ($2^{20} = 1{,}048{,}576$ hypergraph states). Monomials $x_i x_j x_k$ are abbreviated $ijk$. Orbit $\mathcal{O}_5$ achieves exact $100\%$ even-parity Dickson saturation ($79/1024$) using a provably minimal $5$ $\mathrm{CCZ}$ gates.}
+\caption{Complete $\GL(6,2)$-orbit classification of $\Lambda^3(\F_2^6)$ ($2^{20} = 1{,}048{,}576$ hypergraph states). Monomials $x_i x_j x_k$ are abbreviated $ijk$. Orbit $\mathcal{O}_5$ achieves exact $100\%$ even-parity Dickson saturation ($79/1024$) using a provably minimal $5$ coordinate $\mathrm{CCZ}$ hyperedges ($3$ $\mathrm{CCZ}$ gates with $\mathrm{CNOT}$s).}
 \label{tab:gl6}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -275,25 +270,33 @@ $\mathcal{O}_6$ & $012+034+135+245$ ($4$) & $468{,}720$ & $44.70\%$ & $\{(2,7),(
 \section{Exact 12-Orbit $\GL(7,2)$ Classification and the $\alpha_c = 7/2$ Phase Transition}
 \label{sec:n7}
 
-Dimension $n=7$ is the landmark boundary of alternating trilinear algebra: $|\mathcal{H}_3(7)| = 2^{35} = 34{,}359{,}738{,}368$ states, yet $\GL(7,2)$ still acts with finitely many orbits---precisely $12$ orbits, classified by Schouten~\cite{schouten1931klassifizierung} over $\mathbb{C}$ and Cohen--Helminck~\cite{cohen1988orbits} over $\F_2$ (with the open dense orbit stabilized by the exceptional Chevalley group $G_2(2)$ of order $12{,}096$). Computing the exact derivative-rank profile of all $12$ orbits uncovers an unexpected R\'enyi-order phase transition.
+Dimension $n=7$ is the landmark boundary of alternating trilinear algebra: $|\mathcal{H}_3(7)| = 2^{35} = 34{,}359{,}738{,}368$ states, yet $\GL(7,2)$ still acts with finitely many orbits---precisely $12$ orbits, classified by Schouten~\cite{schouten1931klassifizierung} over $\mathbb{C}$ and Cohen--Helminck~\cite{cohen1988orbits} over $\F_2$ (see also~\cite{hou1996gl,brier2003classification}), with the open dense orbit stabilized by the exceptional Chevalley group $G_2(2)$ of order $12{,}096$. Computing the exact derivative-rank profile of all $12$ orbits uncovers rich multi-order collisions and a sharp R\'enyi-order phase transition.
 
-\begin{theorem}[Exact $\GL(7,2)$ Orbit Hierarchy, Completeness, Collisions, and the $\alpha_c = 7/2$ Phase Transition]
+\begin{theorem}[Exact $\GL(7,2)$ Orbit Hierarchy, Completeness, Double Collisions, and $\alpha_c = 7/2$ Phase Transition]
 \label{thm:gl7}
 Let $\mathcal{O}_1, \dots, \mathcal{O}_{12}$ be the $12$ $\GL(7,2)$ orbits of $\Lambda^3(\F_2^7)$ listed in Table~\ref{tab:gl7} (summing identically to $2^{35} = 34{,}359{,}738{,}368$).
 \begin{enumerate}
 \item[(a)] \textbf{Complete orbit invariant through $n=7$.} All $12$ orbits have pairwise distinct derivative-rank profiles. Combined with Theorems~\ref{thm:n4n5} and~\ref{thm:cubic-norm}, the derivative-rank profile (equivalently, the full R\'enyi curve $\alpha \mapsto M_\alpha(\ket{\psi_H})$) is a \emph{complete $\GL(n,2)$-orbit invariant for every $n \le 7$}.
-\item[(b)] \textbf{Exact $M_2$-collisions resolved at $\alpha \ne 2$.} The single-point $M_2$ is \emph{not} complete at $n=7$: it exhibits two exact collisions:
+\item[(b)] \textbf{Exact $M_2$-collisions and the $(\mathcal{O}_6,\mathcal{O}_8)$ double crossing.} The single-point $M_2$ is \emph{not} complete at $n=7$: it exhibits two exact collisions, governed by exact factored polynomials in $x = 4^{1-\alpha}$:
 \begin{itemize}
-\item $\mathcal{O}_6$ (embedded $f_6^{(5)}$) and $\mathcal{O}_8$ share $2^{-M_2} = 79/1024$ ($M_2 \approx 3.6962$), yet differ at every $\alpha \ne 2$ (e.g.\ $M_1(\mathcal{O}_6) = 3.9375 < 4.2656 = M_1(\mathcal{O}_8)$, $M_3(\mathcal{O}_6) = 2.8413 < 2.9510 = M_3(\mathcal{O}_8)$).
-\item $\mathcal{O}_9$ (majority orbit, $51.74\%$) and $\mathcal{O}_{10}$ (Fano plane $\mathrm{PG}(2,2)$, $0.69\%$) share $2^{-M_2} = 29/512$ ($M_2 \approx 4.1420$), with exact crossing polynomial $P_{10}(x) - P_9(x) = 4x(1-x)(1-4x)$ ($x = 4^{1-\alpha}$), so the Fano plane strictly beats $\mathcal{O}_9$ for $\alpha < 2$ and strictly loses to $\mathcal{O}_9$ for $\alpha > 2$.
+\item $\mathcal{O}_6$ (embedded $f_6^{(5)}$) and $\mathcal{O}_8$ obey
+\[
+P_8(x) - P_6(x) \;=\; (13x + 82x^2 + 32x^3) - (1 + 126x^2) \;=\; (x - 1)(4x - 1)(8x - 1).
+\]
+Hence $\mathcal{O}_6$ and $\mathcal{O}_8$ exhibit an exact \emph{double collision}: they tie at $\alpha = 2$ ($x = 1/4$, $2^{-M_2} = 79/1024$, $M_2 \approx 3.69622$) \emph{and again} at $\alpha = 5/2$ ($x = 1/8$, $2^{-3/2\,M_{5/2}} = 127/4096$, $M_{5/2} = \frac{2}{3}\log_2(4096/127) \approx 3.34088$), with $\mathcal{O}_6$ strictly beating $\mathcal{O}_8$ on $\alpha \in (2, 5/2)$ and $\mathcal{O}_8$ strictly beating $\mathcal{O}_6$ on $(0, 2) \cup (5/2, \infty)$.
+\item $\mathcal{O}_9$ (majority orbit, $51.74\%$) and $\mathcal{O}_{10}$ (Fano plane $\mathrm{PG}(2,2)$, $0.69\%$) obey
+\[
+P_{10}(x) - P_9(x) \;=\; (7x + 56x^2 + 64x^3) - (3x + 76x^2 + 48x^3) \;=\; 4x(1-x)(1-4x),
+\]
+sharing $2^{-M_2} = 29/512$ ($M_2 \approx 4.14200$) at $\alpha = 2$, with Fano strictly beating $\mathcal{O}_9$ for $\alpha < 2$ and strictly losing to $\mathcal{O}_9$ for $\alpha > 2$.
 \end{itemize}
-\item[(c)] \textbf{Exact Pareto frontier and the $\alpha_c = 7/2$ R\'enyi phase transition.} Every one of the $10$ orbits $\mathcal{O}_1, \dots, \mathcal{O}_{10}$ is strictly stochastically dominated in derivative rank by $\mathcal{O}_{12}$ or $\mathcal{O}_{11}$, hence strictly suboptimal in $M_\alpha$ for every $\alpha > 0$. The remaining two orbits---the rare ($1.29\%$, $6$-$\mathrm{CCZ}$) orbit
+\item[(c)] \textbf{Exact Pareto frontier and the $\alpha_c = 7/2$ R\'enyi phase transition.} Every one of the $10$ orbits $\mathcal{O}_1, \dots, \mathcal{O}_{10}$ is strictly stochastically dominated in derivative rank by $\mathcal{O}_{11}$, hence strictly suboptimal in $M_\alpha$ for every $\alpha > 0$. The remaining two orbits---the rare ($1.29\%$, $6$-hyperedge) orbit
 \begin{equation}
 \label{eq:o12-rep}
 f_{\mathcal{O}_{12}}(x) \;=\; f_6^{(5)}(x_0,\dots,x_5) + x_0 x_3 x_6
 \qquad \text{with profile } \{(2,1),\,(4,30),\,(6,96)\},
 \end{equation}
-and the open dense ($39.42\%$, $8$-$\mathrm{CCZ}$) $G_2(2)$ orbit
+and the open dense ($39.42\%$, $8$-hyperedge) $G_2(2)$ orbit
 \begin{equation}
 \label{eq:o11-rep}
 f_{\mathcal{O}_{11}}(x) \;=\; f_6^{(5)}(x_0,\dots,x_5) + x_6(x_0 x_3 + x_1 x_4 + x_2 x_5)
@@ -306,45 +309,51 @@ P_{12}(x) - P_{11}(x) \;=\; (x + 30 x^2 + 96 x^3) - (63 x^2 + 64 x^3) \;=\; x(1-
 \end{equation}
 Consequently, $\alpha_c = \frac{7}{2}$ (where $x = 4^{-5/2} = 1/32$) is a unique sharp R\'enyi-order phase transition:
 \begin{itemize}
-\item For all $0 < \alpha < 7/2$ (including $M_0, M_1, M_2, M_3$), the rare $6$-$\mathrm{CCZ}$ orbit $\mathcal{O}_{12}$ \emph{uniquely} maximizes $M_\alpha$ over all $34.36$ billion $7$-qubit $3$-uniform hypergraphs, reaching $M_2 = \log_2(1024/37) \approx 4.79051$ ($+33.3\%$ magic density over $\ket{\mathrm{CCZ}}$).
-\item At $\alpha = \alpha_c = 7/2$, $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$ tie identically at $M_{7/2} = \frac{2}{5}\log_2\!\bigl(\frac{2^{17}}{1091}\bigr) \approx 2.76447$.
+\item For all $0 < \alpha < 7/2$ (including $M_0, M_1, M_2, M_3$), the rare $6$-hyperedge orbit $\mathcal{O}_{12}$ \emph{uniquely} maximizes $M_\alpha$ over all $34.36$ billion $7$-qubit $3$-uniform hypergraphs, reaching $M_2 = \log_2(1024/37) \approx 4.79055$ ($+33.3\%$ magic density over $\ket{\mathrm{CCZ}}$).
+\item At $\alpha = \alpha_c = 7/2$, $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$ tie identically at $2^{-5/2\,M_{7/2}} = \frac{1089}{2^{17}} = \frac{33^2}{2^{17}}$, i.e., $M_{7/2} = \frac{2}{5}\log_2\!\bigl(\frac{2^{17}}{1089}\bigr) \approx 2.76448$.
 \item For all $\alpha > 7/2$ (including $M_4, M_5, \dots$), the open dense $G_2(2)$ orbit $\mathcal{O}_{11}$ \emph{uniquely} maximizes $M_\alpha$ over all of $\mathcal{H}_3(7)$.
 \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We compute the exact derivative-rank profile of all $12$ canonical representatives in Table~\ref{tab:gl7} (exact GF(2) elimination, independently cross-checked against full $4^7 = 16{,}384$-Pauli integer Walsh--Hadamard spectra for both $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$ across $\alpha \in \{0,2,3,4\}$). All $12$ profiles are pairwise distinct, proving that the $12$ representatives lie in $12$ distinct $\GL(7,2)$ orbits; their Cohen--Helminck orbit sizes~\cite{cohen1988orbits} sum identically to $2^{35}$, divide $|\GL(7,2)| = 163{,}849{,}992{,}929{,}280$ (with $|\mathrm{Stab}(\mathcal{O}_{11})| = |G_2(2)| = 12{,}096$), and match the exact universal random-alternating moments of Theorem~\ref{thm:random} at $\alpha = 2$ ($14113/262144$), $\alpha = 3$ ($1521143/134217728$), and $\alpha = 4$.
+We compute the exact derivative-rank profile of all $12$ canonical representatives in Table~\ref{tab:gl7} via exact $\F_2$ elimination, independently cross-checked against full $4^7 = 16{,}384$-Pauli integer Walsh--Hadamard spectra for both $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$ across $\alpha \in \{0,2,3,4\}$. All $12$ profiles are pairwise distinct, proving that the $12$ representatives lie in $12$ distinct $\GL(7,2)$ orbits; their Cohen--Helminck orbit sizes~\cite{cohen1988orbits} sum identically to $2^{35}$, divide $|\GL(7,2)| = 163{,}849{,}992{,}929{,}280$ (all $12$ divisibilities verified, with $|\mathrm{Stab}(\mathcal{O}_{11})| = |G_2(2)| = 12{,}096$), and match the exact universal random-alternating moments of Theorem~\ref{thm:random} at $\alpha = 2$ ($14113/262144$), $\alpha = 3$ ($1521143/134217728$), and $\alpha = 4$.
 
-For stochastic dominance (part (c)), define the cumulative rank-tail triple $T(\mathcal{O}) = (t_2, t_4, t_6)$ where $t_r = |\{a \ne 0 : \rk(A_a) \ge r\}|$. By summation by parts (formalized in Lean~4 as \texttt{n7\_stochastic\_dominance\_identity}), if $T(\mathcal{O}_A) \ge T(\mathcal{O}_B)$ componentwise with strict inequality in at least one entry, then for every $x = 4^{1-\alpha}$: $P_A(x) < P_B(x)$ whenever $0 < x < 1$ ($\alpha > 1$), $P_A(x) > P_B(x)$ whenever $x > 1$ ($0 < \alpha < 1$), and $M_1(\mathcal{O}_A) > M_1(\mathcal{O}_B)$ at $\alpha = 1$; hence $M_\alpha(\mathcal{O}_A) > M_\alpha(\mathcal{O}_B)$ for \emph{all} $\alpha > 0$. Inspecting Table~\ref{tab:gl7}:
+For part (b), direct expansion gives $P_8(x) - P_6(x) = (x-1)(4x-1)(8x-1)$ and $P_{10}(x) - P_9(x) = 4x(1-x)(1-4x)$. At $x = 1/8$ ($\alpha = 5/2$), $P_6(1/8) = 1 + 126/64 = 95/32 = P_8(1/8)$, giving $2^{-3/2\,M_{5/2}} = (1 + 95/32)/128 = 127/4096$. Since $1-\alpha < 0$ for $\alpha > 1$, $P_8(x) - P_6(x) > 0$ on $x \in (1/8, 1/4)$ ($\alpha \in (2, 5/2)$) implies $M_\alpha(\mathcal{O}_6) > M_\alpha(\mathcal{O}_8)$ on $(2, 5/2)$, while $M_\alpha(\mathcal{O}_8) > M_\alpha(\mathcal{O}_6)$ on $(0, 2) \cup (5/2, \infty)$.
+
+For stochastic dominance (part (c)), define the cumulative rank-tail triple $T(\mathcal{O}) = (t_2, t_4, t_6)$ where $t_r = |\{a \ne 0 : \rk(A_a) \ge r\}|$. By summation by parts over all four even ranks $r \in \{0,2,4,6\}$ (formalized in Lean~4 as \texttt{n7\_\allowbreak stochastic\_\allowbreak dominance\_\allowbreak general}),
+\[
+P_B(x) - P_A(x) \;=\; (t_{2,A} - t_{2,B})(1-x) + (t_{4,A} - t_{4,B})x(1-x) + (t_{6,A} - t_{6,B})x^2(1-x).
+\]
+Thus if $T(\mathcal{O}_A) \ge T(\mathcal{O}_B)$ componentwise with strict inequality in at least one entry, then $P_A(x) < P_B(x)$ for all $x \in (0,1)$ ($\alpha > 1$), $P_A(x) > P_B(x)$ for all $x > 1$ ($0 < \alpha < 1$), and $M_1(\mathcal{O}_A) > M_1(\mathcal{O}_B)$ at $\alpha = 1$; hence $M_\alpha(\mathcal{O}_A) > M_\alpha(\mathcal{O}_B)$ for \emph{all} $\alpha > 0$. Inspecting Table~\ref{tab:gl7}:
 \[
 T(\mathcal{O}_{12}) = (127, 126, 96), \qquad T(\mathcal{O}_{11}) = (127, 127, 64).
 \]
-Every one of $\mathcal{O}_1, \dots, \mathcal{O}_9$ has $t_6 \le 64$ and $t_4 \le 126$ (so $\mathcal{O}_{11}$ strictly dominates $\mathcal{O}_1, \dots, \mathcal{O}_{10}$---including Fano $\mathcal{O}_{10}$, which has $T(\mathcal{O}_{10}) = (127, 120, 64) < (127, 127, 64)$!). Thus no orbit in $\{\mathcal{O}_1,\dots,\mathcal{O}_{10}\}$ can ever be optimal at any $\alpha > 0$.
+Every one of $\mathcal{O}_1, \dots, \mathcal{O}_{10}$ has $t_6 \le 64$ and $t_4 \le 126$ (including Fano $\mathcal{O}_{10}$ with $T(\mathcal{O}_{10}) = (127, 120, 64)$ and $\mathcal{O}_6$ with $T(\mathcal{O}_6) = (126, 126, 0)$), so $\mathcal{O}_{11}$ strictly dominates all $10$ orbits $\mathcal{O}_1, \dots, \mathcal{O}_{10}$ for every $\alpha > 0$.
 
 Comparing $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$ directly via~\eqref{eq:all-alpha} gives
 \[
 2^{(1-\alpha)M_\alpha(\mathcal{O}_{12})} - 2^{(1-\alpha)M_\alpha(\mathcal{O}_{11})}
 \;=\; \frac{1}{128}\bigl(P_{12}(x) - P_{11}(x)\bigr) \;=\; \frac{1}{128}\, x(1-x)(1-32x),
 \]
-where $x = 4^{1-\alpha}$. Now track signs carefully:
+where $x = 4^{1-\alpha}$. Tracking signs across the three regimes:
 \begin{itemize}
 \item For $0 < \alpha < 1$: $x > 1$, so $1-x < 0$ and $1-32x < 0$, hence $P_{12}(x) - P_{11}(x) > 0$. Since $1-\alpha > 0$, $M_\alpha(\mathcal{O}_{12}) > M_\alpha(\mathcal{O}_{11})$.
 \item For $\alpha = 1$: $M_1(\mathcal{O}_{12}) = 698/128 = 5.453125 > 636/128 = 4.96875 = M_1(\mathcal{O}_{11})$.
 \item For $1 < \alpha < 7/2$: $1/32 < x < 1$, so $1-x > 0$ and $1-32x < 0$, hence $P_{12}(x) - P_{11}(x) < 0$. Since $1-\alpha < 0$, dividing by $1-\alpha$ reverses the inequality, yielding $M_\alpha(\mathcal{O}_{12}) > M_\alpha(\mathcal{O}_{11})$.
-\item At $\alpha = 7/2$: $x = 1/32$, so $P_{12}(1/32) = P_{11}(1/32) = 1091/1024 - 1 = 67/1024$, giving exact tie $2^{-5/2\,M_{7/2}} = \frac{1 + 67/1024}{128} = \frac{1091}{2^{17}}$.
+\item At $\alpha = 7/2$: $x = 1/32$, so $P_{12}(1/32) = \frac{1}{32} + \frac{30}{1024} + \frac{96}{32768} = \frac{65}{1024}$ and $P_{11}(1/32) = \frac{63}{1024} + \frac{64}{32768} = \frac{65}{1024}$, giving the exact tie $2^{-5/2\,M_{7/2}} = \frac{1 + 65/1024}{128} = \frac{1089}{2^{17}} = \frac{33^2}{2^{17}}$.
 \item For $\alpha > 7/2$: $0 < x < 1/32$, so $1-x > 0$ and $1-32x > 0$, hence $P_{12}(x) - P_{11}(x) > 0$. Since $1-\alpha < 0$, this reverses to $M_\alpha(\mathcal{O}_{11}) > M_\alpha(\mathcal{O}_{12})$ strictly for all $\alpha > 7/2$.
 \end{itemize}
-The exact identity~\eqref{eq:crossing-poly}, its sign reversals on both regimes, the $2^{35}$ orbit exhaustion, and the $\alpha = 2, 3$ MacWilliams checks are formalized in Lean~4 (\texttt{n7\_renyi\_crossing\_identity}, \texttt{n7\_crossing\_sign\_high\_alpha}, \texttt{n7\_crossing\_sign\_low\_alpha}, \texttt{gl7\_12\_orbit\_exhaustion}, \texttt{gl7\_alpha2\_exact\_cross\_check}, \texttt{gl7\_alpha3\_exact\_cross\_check}).
+All three crossing factorizations, both regime sign theorems, both critical tie values ($1089/2^{17}$ and $127/4096$), the $2^{35}$ orbit exhaustion with all $12$ divisibilities, and the $\alpha = 2, 3$ MacWilliams checks are verified in Lean~4 (\texttt{n7\_\allowbreak renyi\_\allowbreak crossing\_\allowbreak identity}, \texttt{n7\_\allowbreak o6\_\allowbreak o8\_\allowbreak double\_\allowbreak collision\_\allowbreak identity}, \texttt{n7\_\allowbreak fano\_\allowbreak o9\_\allowbreak crossing\_\allowbreak identity}, \texttt{n7\_\allowbreak exact\_\allowbreak critical\_\allowbreak ties}, and \texttt{gl7\_\allowbreak 12\_\allowbreak orbit\_\allowbreak exhaustion}).
 \end{proof}
 
 \begin{remark}[Physical origin of the $\alpha_c = 7/2$ transition]
-Why does the $G_2(2)$ orbit overtake $\mathcal{O}_{12}$ at high R\'enyi order despite having $32$ fewer rank-$6$ directions ($64$ vs.\ $96$)? The answer is the \emph{single rank-$2$ bottleneck} $a = e_6$ in $\mathcal{O}_{12}$ (whose directional derivative $D_{e_6} f_{\mathcal{O}_{12}} = x_0 x_3$ has rank only $2$), whereas $G_2(2)$ has \emph{zero} rank-$2$ directions (minimum nonzero rank $4$). At low $\alpha < 7/2$, the bulk of $96$ rank-$6$ directions in $\mathcal{O}_{12}$ dominates; at high $\alpha > 7/2$, the single heavy-tailed rank-$2$ Pauli weight $2^{2(1-\alpha)}$ in $\mathcal{O}_{12}$ overwhelms the $32$ extra rank-$6$ directions ($2^{2(1-\alpha)} > 32 \cdot 2^{4(1-\alpha)} \iff 4^{\alpha-1} > 32 \iff \alpha > 7/2$), handing global optimality to the rank-$2$-free $G_2(2)$ geometry!
+Why does the $G_2(2)$ orbit overtake $\mathcal{O}_{12}$ at high R\'enyi order despite having $32$ fewer rank-$6$ directions ($64$ vs.\ $96$)? Write~\eqref{eq:crossing-poly} as $P_{12}(x) - P_{11}(x) = (x - x^2) - 32(x^2 - x^3) = x(1-x)(1-32x)$ with $x = 4^{1-\alpha}$. The term $x - x^2$ measures the penalty of the \emph{single rank-$2$ bottleneck} $a = e_6$ in $\mathcal{O}_{12}$ (whose derivative $D_{e_6} f_{\mathcal{O}_{12}} = x_0 x_3$ has rank $2$, whereas $G_2(2)$ has \emph{zero} rank-$2$ directions) relative to rank $4$; the term $32(x^2 - x^3)$ measures the net gain of $\mathcal{O}_{12}$'s $32$ extra rank-$6$ directions over rank $4$. Their ratio is $32 x = 32 \cdot 4^{1-\alpha}$, which flips across $1$ precisely at $\alpha_c = 7/2$: at low $\alpha < 7/2$ the $32$ extra rank-$6$ directions win, while at high $\alpha > 7/2$ the single heavy-tailed rank-$2$ direction in $\mathcal{O}_{12}$ overwhelms them, handing global optimality to the rank-$2$-free $G_2(2)$ geometry.
 \end{remark}
 
 \begin{table}[t]
 \centering
-\caption{Complete Cohen--Helminck $12$-orbit $\GL(7,2)$ classification of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states). All $12$ rank profiles are pairwise distinct. Bold rows mark the two Pareto-optimal orbits exchanging dominance at $\alpha_c = 7/2$; daggers ($\dagger$) and double-daggers ($\ddagger$) mark the two exact $M_2$-collisions.}
+\caption{Complete Cohen--Helminck $12$-orbit $\GL(7,2)$ classification of $\Lambda^3(\F_2^7)$ ($2^{35} = 34{,}359{,}738{,}368$ states). All $12$ rank profiles are pairwise distinct. Bold rows mark the two Pareto-optimal orbits exchanging dominance at $\alpha_c = 7/2$; daggers ($\dagger$) mark the $(\mathcal{O}_6,\mathcal{O}_8)$ double-collision pair ($\alpha=2$ and $\alpha=5/2$) and double-daggers ($\ddagger$) mark the $(\mathcal{O}_9,\mathcal{O}_{10})$ collision ($\alpha=2$).}
 \label{tab:gl7}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -486,16 +495,16 @@ $\mathcal{O}_{10}^\ddagger$ & Fano $\mathrm{PG}(2,2)$ ($7$) & $238{,}109{,}760$ 
 \label{fig:crossing-zoom}
 \end{figure}
 
-\section{Exact Random-Alternating Moments and Criticality of $\alpha = 2$}
+\section{Exact Random-Alternating Moments and Real-$\alpha > 2$ Concentration}
 \label{sec:random}
 
-How tight is the parity-split Dickson ceiling~\eqref{eq:dickson-parity} as $n \to \infty$? Remarkably, the exact uniform average over all $2^{\binom{n}{3}}$ three-uniform hypergraphs yields a closed-form lower bound on $\max M_2$ that tracks the Dickson ceiling within an $O(1)$ constant for \emph{every} $n$.
+How tight is the parity-split Dickson ceiling~\eqref{eq:dickson-parity} as $n \to \infty$? Remarkably, the exact uniform average over all $2^{\binom{n}{3}}$ three-uniform hypergraphs yields a closed-form lower bound on $\max M_2$ that tracks the Dickson ceiling within an $O(1)$ constant for \emph{every} $n$, while proving sharp high-probability saturation of the deterministic ceiling $n/(\alpha-1)$ for every real $\alpha > 2$.
 
-\begin{theorem}[All-Integer-$\alpha$ Random-Alternating Moments and $\alpha = 2$ Criticality]
+\begin{theorem}[All-Integer-$\alpha$ Random-Alternating Moments and Real-$\alpha > 2$ Concentration]
 \label{thm:random}
-Let $H$ be drawn uniformly at random from $\mathcal{H}_3(n)$ ($2^{\binom{n}{3}}$ states). For every integer $\alpha = k + 1 \ge 2$ ($k \ge 1$) and $d = n-1$:
+Let $H$ be drawn uniformly at random from $\mathcal{H}_3(n)$ ($2^{\binom{n}{3}}$ states), and set $d = n-1$.
 \begin{enumerate}
-\item[(a)] \textbf{Exact all-integer-$\alpha$ moment formula.}
+\item[(a)] \textbf{Exact all-integer-$\alpha$ moment formula.} For every integer $\alpha = k + 1 \ge 2$ ($k \ge 1$),
 \begin{equation}
 \label{eq:random-general}
 \mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{-k\, M_{k+1}(\ket{\psi_H})}\right]
@@ -507,12 +516,18 @@ where $\binom{d}{r}_2 = \prod_{i=0}^{r-1} \frac{2^{d-i}-1}{2^{i+1}-1}$ is the Ga
 \label{eq:random-a2}
 \mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{-M_2(\ket{\psi_H})}\right] \;=\; \frac{7}{2^n} - \frac{14}{4^n} + \frac{8}{8^n}.
 \end{equation}
-By the probabilistic method, for every $n \ge 3$ there exists $H \in \mathcal{H}_3(n)$ with $M_2(\ket{\psi_H}) \ge n - \log_2(7 - 14\cdot 2^{-n} + 8\cdot 4^{-n})$, pinning $\max_{H\in\mathcal{H}_3(n)} M_2$ within $\log_2(7/5) \approx 0.4854$ bits (even $n$) and $\log_2(7/3) \approx 1.2224$ bits (odd $n$) of the Dickson ceiling~\eqref{eq:dickson-parity}.
-\item[(c)] \textbf{Exact criticality of $\alpha = 2$.} For every integer $\alpha = k+1 \ge 3$ ($k \ge 2$), the $r=0$ and $r=1$ terms of~\eqref{eq:random-general} satisfy
-\[
-\mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{-k\, M_{k+1}(\ket{\psi_H})}\right] \;=\; \frac{1}{2^n} + \Theta\!\left(2^{-kn}\right),
-\]
-so for all $\alpha > 2$ the identity Pauli contribution $2^{-n}$ exponentially dominates the entire non-identity bulk, forcing $M_\alpha(\ket{\psi_H}) \le \frac{n}{\alpha-1}$ asymptotically with probability $1 - O(2^{-(\alpha-2)n})$. Thus $\alpha = 2$ is the exact critical R\'enyi order where the identity and non-identity Pauli contributions balance at $\Theta(2^{-n})$.
+By the probabilistic method, for every $n \ge 3$ there exists $H \in \mathcal{H}_3(n)$ with $M_2(\ket{\psi_H}) \ge n - \log_2(7 - 14\cdot 2^{-n} + 8\cdot 4^{-n})$, pinning $\max_{H\in\mathcal{H}_3(n)} M_2$ within $\log_2(7/5) \approx 0.48543$ bits (even $n$) and $\log_2(7/3) \approx 1.22239$ bits (odd $n$) of the Dickson ceiling~\eqref{eq:dickson-parity}.
+\item[(c)] \textbf{Exact criticality of $\alpha = 2$ and high-probability saturation for all real $\alpha > 2$.} For every pure $n$-qubit state $\ket{\psi}$ and every $\alpha > 1$, the identity Pauli term alone gives the deterministic upper bound $M_\alpha(\ket{\psi}) \le \frac{n}{\alpha - 1}$. Conversely, for every real $\alpha > 2$, the non-identity bulk expectation satisfies
+\begin{equation}
+\label{eq:bulk-real-alpha}
+\mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{(1-\alpha) M_\alpha(\ket{\psi_H})} - \frac{1}{2^n}\right] \;=\; O_\alpha\!\left(2^{-(\alpha-1)n}\right)
+\end{equation}
+(with exact $\Theta_k(2^{-kn})$ scaling when $\alpha = k+1 \ge 3$ is an integer, where all terms $r \in \{0,\dots,k\}$ contribute at order $2^{-kn}$). Consequently, by Markov's inequality, for every fixed real $\alpha > 2$,
+\begin{equation}
+\label{eq:hp-saturation}
+\frac{n}{\alpha - 1} - O_\alpha\!\left(2^{-(\alpha-2)n/2}\right) \;\le\; M_\alpha(\ket{\psi_H}) \;\le\; \frac{n}{\alpha - 1}
+\end{equation}
+holds with probability $1 - O_\alpha(2^{-(\alpha-2)n/2})$ as $n \to \infty$. Thus $\alpha = 2$ is the exact critical R\'enyi order separating the balanced regime ($\alpha = 2$, where identity and bulk both scale as $\Theta(2^{-n})$) from the identity-dominated regime ($\alpha > 2$, where random hypergraph states saturate $\frac{n}{\alpha-1}$ up to exponentially small error).
 \end{enumerate}
 \end{theorem}
 
@@ -521,7 +536,7 @@ By linearity of expectation applied to Theorem~\ref{thm:dickson}(a),
 \[
 \mathbb{E}_{H \sim \mathcal{H}_3(n)}\!\left[2^{-k M_{k+1}(\ket{\psi_H})}\right] \;=\; \frac{1}{2^n} + \frac{1}{2^n}\sum_{a \ne 0} \mathbb{E}_H\!\left[2^{-k \rk(A_a)}\right].
 \]
-Fix any nonzero $a \in \F_2^n$. By $\GL(n,2)$ transitivity we may take $a = e_1$. Then $(A_{e_1})_{u,v} = T_H(1,u,v)$ has zero first row and column, and its lower-right $d \times d$ block ($d = n-1$) is a uniformly random element $A \in \Alt_d(\F_2)$ because the $\binom{d}{2}$ triples $\{1,u,v\}$ ($2 \le u < v \le n$) are independent fair bits! Thus $\mathbb{E}_H[2^{-k \rk(A_a)}] = \mathbb{E}_{A \sim \Alt_d(\F_2)}[2^{-k\rk(A)}]$ is identical for all $2^n - 1$ nonzero shifts $a$.
+Fix any nonzero $a \in \F_2^n$. By $\GL(n,2)$ transitivity we may take $a = e_1$. Then $(A_{e_1})_{u,v} = T_H(1,u,v)$ has zero first row and column, and its lower-right $d \times d$ block ($d = n-1$) is a uniformly random element $A \in \Alt_d(\F_2)$ because the $\binom{d}{2}$ triples $\{1,u,v\}$ ($2 \le u < v \le n$) are independent fair bits. Thus $\mathbb{E}_H[2^{-k \rk(A_a)}] = \mathbb{E}_{A \sim \Alt_d(\F_2)}[2^{-k\rk(A)}]$ is identical for all $2^n - 1$ nonzero shifts $a$.
 
 Since $|\ker(A)| = 2^{d - \rk(A)}$, we rewrite $2^{-k\rk(A)} = 2^{-kd} |\ker(A)|^k$, where $|\ker(A)|^k$ counts ordered $k$-tuples $(v_1,\dots,v_k) \in (\F_2^d)^k$ satisfying $A v_1 = \dots = A v_k = 0$. Group $k$-tuples by the $\F_2$-dimension $r = \dim \mathrm{span}(v_1,\dots,v_k) \in \{0, \dots, \min(k,d)\}$:
 \begin{itemize}
@@ -531,35 +546,47 @@ Since $|\ker(A)| = 2^{d - \rk(A)}$, we rewrite $2^{-k\rk(A)} = 2^{-kd} |\ker(A)|
 \[
 \binom{r}{2} + r(d-r) \;=\; rd - \binom{r+1}{2}
 \]
-(formalized in Lean~4 as \texttt{alt\_kernel\_codim\_identity}), so $\Pr_{A \sim \Alt_d(\F_2)}(AW = 0) = 2^{-(rd - \binom{r+1}{2})}$.
+(formalized in Lean~4 as \texttt{alt\_\allowbreak kernel\_\allowbreak codim\_\allowbreak identity}), so $\Pr_{A \sim \Alt_d(\F_2)}(AW = 0) = 2^{-(rd - \binom{r+1}{2})}$.
 \end{itemize}
-Summing over $r$ yields~\eqref{eq:random-general}. Setting $k=1$ gives $r \in \{0,1\}$: $\mathbb{E}[|\ker(A)|] = 1 + (2^d-1)2^{-(d-1)} = 3 - 2^{1-d}$, so $\mathbb{E}[2^{-\rk(A)}] = 3\cdot 2^{-d} - 2\cdot 4^{-d} = 6\cdot 2^{-n} - 8\cdot 4^{-n}$. Substituting into $2^{-n} + (1 - 2^{-n})(6\cdot 2^{-n} - 8\cdot 4^{-n})$ produces~\eqref{eq:random-a2} (formalized in Lean~4 as \texttt{random\_alt\_alpha2\_cleared}).
+Summing over $r$ yields~\eqref{eq:random-general}. Setting $k=1$ gives $r \in \{0,1\}$: $\mathbb{E}[|\ker(A)|] = 1 + (2^d-1)2^{-(d-1)} = 3 - 2^{1-d}$, so $\mathbb{E}[2^{-\rk(A)}] = 3\cdot 2^{-d} - 2\cdot 4^{-d} = 6\cdot 2^{-n} - 8\cdot 4^{-n}$. Substituting into $2^{-n} + (1 - 2^{-n})(6\cdot 2^{-n} - 8\cdot 4^{-n})$ produces~\eqref{eq:random-a2} (formalized in Lean~4 as \texttt{random\_\allowbreak alt\_\allowbreak alpha2\_\allowbreak cleared}).
 
-For (c), note that for fixed $k \ge 2$ and $r \in \{0,\dots,k\}$, the exponent of $2$ in the $r$-th term of $2^{-kd}\binom{d}{r}_2 \cdot 2^{-(rd - \binom{r+1}{2})}$ is $-kd + rd - rd + O_k(1) = -kd + O_k(1) = -kn + O_k(1)$ (since $\binom{d}{r}_2 = \Theta_k(2^{rd})$ cancels $2^{-rd}$ identically!). Thus the entire bulk sum scales as $\Theta_k(2^{-kn}) = o(2^{-n})$ for every $k \ge 2$ ($\alpha \ge 3$), whereas at $k=1$ ($\alpha=2$) it scales as $6\cdot 2^{-n}$, matching the $2^{-n}$ identity term up to a constant factor.
+For (c), the deterministic upper bound $M_\alpha(\ket{\psi}) \le \frac{n}{\alpha - 1}$ follows immediately from~\eqref{eq:sre-def} by retaining only the identity Pauli $P = I^{\otimes n}$ ($\bra{\psi}I^{\otimes n}\ket{\psi}=1$), which gives $2^{(1-\alpha)M_\alpha(\ket{\psi})} \ge 2^{-n}$. For the bulk bound~\eqref{eq:bulk-real-alpha}, first let $k \ge 1$ be any integer: for each $r \in \{0,\dots,k\}$ (once $d \ge k$), $\binom{d}{r}_2 = \Theta_r(2^{r(d-r)})$ while $2^{-(rd - \binom{r+1}{2})} = 2^{-rd + r(r+1)/2}$, so the $r$-th term in~\eqref{eq:random-general} scales as $2^{-kd} \cdot 2^{r(d-r)} \cdot 2^{-rd + r(r+1)/2} = \Theta_k(2^{-kd}) = \Theta_k(2^{-kn})$ (and similarly for $r=0$, which gives $2^{-kd} = \Theta_k(2^{-kn})$). Thus every integer $k \ge 1$ satisfies $\mathbb{E}_{A \sim \Alt_d(\F_2)}[2^{-k\rk(A)}] = \Theta_k(2^{-kn})$.
+
+Now let $\alpha > 2$ be any \emph{real} number, set $p := \alpha - 1 > 1$, $k_1 := \lfloor p \rfloor \ge 1$, $k_2 := k_1 + 1$, and $\theta := p - k_1 \in [0, 1)$. For $X := 2^{-\rk(A)} > 0$, H\"older's inequality (log-convexity of $L^p$ norms) gives
+\[
+\mathbb{E}\!\left[X^p\right] \;=\; \mathbb{E}\!\left[\bigl(X^{k_1}\bigr)^{1-\theta} \bigl(X^{k_2}\bigr)^\theta\right]
+\;\le\; \bigl(\mathbb{E}[X^{k_1}]\bigr)^{1-\theta} \bigl(\mathbb{E}[X^{k_2}]\bigr)^\theta
+\;=\; O_\alpha\!\left(2^{-k_1(1-\theta)n - k_2\theta n}\right) \;=\; O_\alpha\!\left(2^{-pn}\right),
+\]
+proving~\eqref{eq:bulk-real-alpha} for every real $\alpha > 2$. Finally, define the nonnegative random variable $Y_\alpha(H) := 2^{(1-\alpha)M_\alpha(\ket{\psi_H})} - 2^{-n} \ge 0$ and set $\varepsilon_n := 2^{-(\alpha-2)n/2}$. By Markov's inequality and~\eqref{eq:bulk-real-alpha},
+\[
+\Pr\!\left(Y_\alpha(H) \ge \varepsilon_n 2^{-n}\right) \;\le\; \frac{\mathbb{E}[Y_\alpha(H)]}{\varepsilon_n 2^{-n}} \;=\; O_\alpha\!\left(\frac{2^{-(\alpha-1)n}}{2^{-(\alpha-2)n/2}\,2^{-n}}\right) \;=\; O_\alpha\!\left(2^{-(\alpha-2)n/2}\right).
+\]
+On the complementary event $Y_\alpha(H) < \varepsilon_n 2^{-n}$, we have $2^{(1-\alpha)M_\alpha(\ket{\psi_H})} < 2^{-n}(1 + \varepsilon_n)$, and taking $\frac{1}{1-\alpha}\log_2$ (with $1-\alpha < 0$) yields $M_\alpha(\ket{\psi_H}) > \frac{n}{\alpha-1} - \frac{\log_2(1 + \varepsilon_n)}{\alpha - 1} = \frac{n}{\alpha-1} - O_\alpha(2^{-(\alpha-2)n/2})$, proving~\eqref{eq:hp-saturation}.
 \end{proof}
 
 \begin{remark}[Magic-density hierarchy]
 Combining Theorems~\ref{thm:n4n5}, \ref{thm:cubic-norm}, and~\ref{thm:gl7} establishes a strict tensor-product magic-density-per-qubit hierarchy (verified in Lean~4 by \texttt{magic\_\allowbreak density\_\allowbreak hierarchy}):
 \[
-\underbrace{\frac{1}{3}\log_2\!\frac{32}{11}}_{\approx 0.5135 \text{ bits/q } (\ket{\mathrm{CCZ}})}
+\underbrace{\frac{1}{3}\log_2\!\frac{32}{11}}_{\approx 0.51352 \text{ bits/q } (\ket{\mathrm{CCZ}})}
 \;<\;
-\underbrace{\frac{1}{6}\log_2\!\frac{1024}{79}}_{\approx 0.6160 \text{ bits/q } (f_6^{(5)},\; 5\text{ CCZ})}
+\underbrace{\frac{1}{6}\log_2\!\frac{1024}{79}}_{\approx 0.61604 \text{ bits/q } (f_6^{(5)},\; 5\text{ CCZ})}
 \;<\;
-\underbrace{\frac{1}{7}\log_2\!\frac{1024}{37}}_{\approx 0.6844 \text{ bits/q } (\mathcal{O}_{12},\; 6\text{ CCZ})}.
+\underbrace{\frac{1}{7}\log_2\!\frac{1024}{37}}_{\approx 0.68436 \text{ bits/q } (\mathcal{O}_{12},\; 6\text{ CCZ})}.
 \]
-Notably, $\mathcal{O}_{12}$ achieves $+33.3\%$ higher magic density than $\ket{\mathrm{CCZ}}$ while using only $6/7 \approx 0.857$ $\mathrm{CCZ}$ gates per qubit (and beating $G_2(2)$'s $0.6329$ bits/qubit using $2$ fewer $\mathrm{CCZ}$ gates).
+Notably, $\mathcal{O}_{12}$ achieves $+33.3\%$ higher magic density than $\ket{\mathrm{CCZ}}$ while using only $6/7 \approx 0.857$ coordinate $\mathrm{CCZ}$ gates per qubit (and beating $G_2(2)$'s $0.63288$ bits/qubit using $2$ fewer coordinate $\mathrm{CCZ}$ gates).
 \end{remark}
 
 \section{Formal Verification, Scope, and Open Problems}
 \label{sec:verification}
 
 \paragraph{Verification scope and AI-assistance disclosure.}
-This manuscript and its verification artifacts were developed with assistance from Google Antigravity. To guarantee independent auditability, all core claims are certified across two complementary layers:
+This manuscript and its verification artifacts were developed with assistance from Google Antigravity. To guarantee independent auditability, the proofs and calculations are organized across three explicit layers:
 \begin{enumerate}
-\item \textbf{Standalone Lean~4.36.0} (\texttt{lean/\allowbreak HypergraphSreChasm.lean}, \texttt{lean/\allowbreak AuditAxioms.lean}): $20$ declarations compiling with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero external dependencies (no Mathlib), and standard core axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; $12$ declarations axiom-free). These formalize the self-annihilation and parity-split rank ceilings, the general alternating kernel-codimension identity, the general $\alpha=2$ random-alternating identity for all $n \ge 2$, the exact $n=4,5,6,7$ orbit exhaustions and $\alpha=2,3$ MacWilliams cross-checks, the exact $P_{12}(x) - P_{11}(x) = x(1-x)(1-32x)$ crossing factorization and both regime sign theorems, the stochastic-dominance identity, and the tensor-product magic-density hierarchy.
-\item \textbf{AST-audited zero-float Python suite} (\texttt{scripts/\allowbreak verify\_\allowbreak hypergraph\_\allowbreak sre.py}, \texttt{tests/\allowbreak test\_\allowbreak hypergraph\_\allowbreak sre.py}): $6/6$ \texttt{pytest} tests using strictly exact \texttt{int} and \texttt{fractions.\allowbreak Fraction} arithmetic (self-audited via Python's \texttt{ast} module to contain zero floats or floating-point libraries). It independently certifies the full $4^n$ integer Walsh--Hadamard Pauli spectra against~\eqref{eq:all-alpha} (including both $7$-qubit champions $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$), exhausts all $32$ cosets of $\RM(4,4)/\RM(2,4)$ ($65{,}536$ states) and all $1{,}024$ hypergraphs at $n=5$, verifies $f_{3k}$ constant rank $2k$ for $k=1,2,3$ ($n=3,6,9$) and $5$-$\mathrm{CCZ}$ minimality across all $75$ two-regular $4$-triple $6$-qubit hypergraphs, verifies all $6$ $\GL(6,2)$ and $12$ $\GL(7,2)$ representatives' exact pairwise-distinct profiles, stochastic dominance, and $\alpha=2,3,4$ MacWilliams moment identities, and validates~\eqref{eq:random-general} up to $n=11$.
+\item \textbf{Layer 1 — Standalone Lean~4.36.0} (\texttt{lean/\allowbreak HypergraphSreChasm.lean}, \texttt{lean/\allowbreak AuditAxioms.lean}): $27$ declarations compiling with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero external dependencies (no Mathlib), and standard core axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; $15$ declarations axiom-free). These formalize the general $\F_2$ self-annihilation theorem for arbitrary alternating trilinear forms on $\F_2^n$ (\texttt{alt\_\allowbreak bilinear\_\allowbreak self\_\allowbreak annihilation\_\allowbreak gf2} and \texttt{alt\_\allowbreak trilinear\_\allowbreak self\_\allowbreak annihilation\_\allowbreak gf2}), the parity-split rank ceiling, the alternating kernel-codimension identity, the general $\alpha=2$ random-alternating identity for all $n \ge 2$, the $4$-level stochastic-dominance identity covering all $12$ $\GL(7,2)$ orbits, all three exact $n=7$ crossing factorizations ($P_{12}-P_{11}$, $P_8-P_6$, $P_{10}-P_9$), both critical tie values ($1089/2^{17}$ and $127/4096$), the exact $n=4,5,6,7$ orbit-sum, all-$12$ stabilizer-divisibility, and $\alpha=2,3$ MacWilliams certificates, and the magic-density hierarchy.
+\item \textbf{Layer 2 — AST-audited zero-float Python suite} (GitHub paths \texttt{scripts/\allowbreak verify\_\allowbreak hypergraph\_\allowbreak sre.py} and \texttt{tests/\allowbreak test\_\allowbreak hypergraph\_\allowbreak sre.py}; AIRR archival paths \texttt{python/\allowbreak verify\_\allowbreak hypergraph\_\allowbreak sre.py} and \texttt{python/\allowbreak tests/\allowbreak test\_\allowbreak hypergraph\_\allowbreak sre.py}): $6/6$ \texttt{pytest} tests using strictly exact \texttt{int} and \texttt{fractions.\allowbreak Fraction} arithmetic (self-audited via Python's \texttt{ast} module to contain zero floats or floating-point libraries). It certifies the full $4^n$ integer Walsh--Hadamard Pauli spectra against~\eqref{eq:all-alpha} (including both $7$-qubit champions $\mathcal{O}_{12}$ and $\mathcal{O}_{11}$), exhausts all $32$ cosets of $\RM(4,4)/\RM(2,4)$ ($65{,}536$ states, confirming Pauli amplitudes strictly in $\{0,1/4,3/4,1\}$) and all $1{,}024$ hypergraphs at $n=5$, verifies $f_{3k}$ constant rank $2k$ for $k=1,2,3$ ($n=3,6,9$), verifies both $5$-hyperedge minimality across all $75$ two-regular $4$-triple $6$-qubit hypergraphs and the rank-$3$ $\mathrm{CNOT}+\mathrm{CCZ}$ realization of $\mathcal{O}_5$, verifies all $6$ $\GL(6,2)$ and $12$ $\GL(7,2)$ pairwise-distinct profiles, stochastic dominance, both critical ties ($1089/2^{17}$ and $127/4096$), and $\alpha=2,3,4$ MacWilliams moment identities, and validates~\eqref{eq:random-general} up to $n=11$.
+\item \textbf{Layer 3 — Self-contained analytic proofs and classical classification citations:} Theorems~\ref{thm:dickson}, \ref{thm:cubic-norm}(a), and~\ref{thm:random} are proved analytically for arbitrary $n$ and $k$ in the text. For $n=6$ ($2^{20}$ states) and $n=7$ ($2^{35}$ states), completeness of the $6$-orbit and $12$-orbit lists of $\Lambda^3(\F_2^n)$ rests on the classical classification theorems of Schouten~\cite{schouten1931klassifizierung}, Revoy~\cite{revoy1979trivecteurs}, and Cohen--Helminck~\cite{cohen1988orbits} (cross-checked by Layer~2 via pairwise-distinct profiles, exact orbit-size sums $2^{20}$ and $2^{35}$, divisibility of $|\GL(n,2)|$, and exact MacWilliams moments at $\alpha = 2, 3, 4$).
 \end{enumerate}
-\emph{Honest scope note:} For $n=6$ ($2^{20}$ states) and $n=7$ ($2^{35}$ states), the completeness of the $6$-orbit and $12$-orbit lists of $\Lambda^3(\F_2^n)$ rests on the classical classification theorems of Schouten~\cite{schouten1931klassifizierung}, Revoy~\cite{revoy1979trivecteurs}, and Cohen--Helminck~\cite{cohen1988orbits}, which our verifier independently cross-checks via four exact invariants: pairwise-distinct rank profiles, exact orbit-size sums ($2^{20}$ and $2^{35}$), divisibility of $|\GL(n,2)|$, and exact agreement with the universal random-alternating moments at $\alpha = 2, 3, 4$.
 
 \paragraph{Open problems.}
 Our results immediately pose three sharp structural problems for quantum magic and finite-field alternating algebra:
@@ -569,14 +596,14 @@ Theorem~\ref{thm:cubic-norm} achieves exact Dickson saturation at $n=3$ (odd) an
 \end{openproblem}
 
 \begin{openproblem}[Exact $\max M_2$ and $\GL(8,2)$ orbit phase transitions]
-In dimension $n=8$ ($|\mathcal{H}_3(8)| = 2^{56}$), $\Lambda^3(\F_2^8)$ has exactly $32$ $\GL(8,2)$ orbits (classified by Noui and Revoy~\cite{noui1994trivecteurs}). Does the Pareto frontier of $\mathcal{H}_3(8)$ exhibit multiple R\'enyi-order phase transitions, and does any of the $32$ orbits saturate the even-parity Dickson ceiling $M_2 \le 8 - \log_2(5 - 4/256) \approx 5.6826$?
+In dimension $n=8$ ($|\mathcal{H}_3(8)| = 2^{56}$), $\Lambda^3(\F_2^8)$ has exactly $32$ $\GL(8,2)$ orbits (classified by Noui and Revoy~\cite{noui1994trivecteurs}; see also~\cite{hou1996gl,brier2003classification}). Does the Pareto frontier of $\mathcal{H}_3(8)$ exhibit multiple R\'enyi-order phase transitions, and does any of the $32$ orbits saturate the even-parity Dickson ceiling $M_2 \le 8 - \log_2(5 - 4/256) \approx 5.68259$?
 \end{openproblem}
 
 \begin{openproblem}[Asymptotic extremal constant $c_{\mathrm{even}}, c_{\mathrm{odd}}$]
 Theorem~\ref{thm:random}(b) proves that for all $n$, $\max_{H \in \mathcal{H}_3(n)} M_2(\ket{\psi_H}) = n - \log_2 C_n$ with $C_n \in [5 - o(1), 7]$ (even $n$) and $C_n \in [3 - o(1), 7]$ (odd $n$). What are the exact limiting constants $\liminf_{m\to\infty} C_{2m}$ and $\liminf_{m\to\infty} C_{2m+1}$? In particular, does the parity gap persist asymptotically, or do both parities converge to a common constant?
 \end{openproblem}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{13}
 
 \bibitem{leone2022stabilizer}
 L.~Leone, S.~F.~E.~Oliviero, and A.~Hamma,
@@ -630,8 +657,18 @@ A.~M.~Cohen and A.~G.~Helminck,
 
 \bibitem{noui1994trivecteurs}
 L.~Noui and P.~Revoy,
-``Fonctions multilin\'eaires altern\'ees,''
+``Formes multilin\'eaires altern\'ees,''
 \emph{Annales Math\'ematiques Blaise Pascal} \textbf{1}, 43--69 (1994).
+
+\bibitem{hou1996gl}
+X.-D.~Hou,
+``$\mathrm{AGL}(m,2)$ acting on $R(r,m)/R(s,m)$,''
+\emph{Journal of Algebra} \textbf{171}, 921--938 (1995); see also ``$\mathrm{GL}(m,2)$ acting on $R(r,m)/R(r-1,m)$,'' \emph{Discrete Mathematics} \textbf{149}, 99--122 (1996).
+
+\bibitem{brier2003classification}
+\'E.~Brier and P.~Langevin,
+``Classification of Boolean cubic forms of nine variables,''
+in \emph{Proceedings of the IEEE Information Theory Workshop (ITW 2003)}, pp.~179--182 (2003).
 
 \end{thebibliography}
 
