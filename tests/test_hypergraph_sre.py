@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-for candidate in (ROOT / "scripts", ROOT / "python"):
+for candidate in (ROOT, ROOT / "scripts", ROOT / "python"):
     if candidate.is_dir() and str(candidate) not in sys.path:
         sys.path.insert(0, str(candidate))
 
